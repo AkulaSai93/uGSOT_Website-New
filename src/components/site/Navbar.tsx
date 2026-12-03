@@ -89,7 +89,7 @@ const CAMPUSES = [
   },
   {
     name: "Ajeenkya DY Patil University",
-    href: `${SOT_URL}/university/adypu`,
+    href: "/university/adypu",
     place: "Pune, Maharashtra",
     tag: "NAAC A",
     img: "/images/campuses/adypu.webp",

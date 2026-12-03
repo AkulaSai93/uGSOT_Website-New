@@ -250,7 +250,7 @@ export function CampusFees({ campus }: { campus: Campus }) {
                 <div
                   role="tablist"
                   aria-label="Hostel"
-                  className="flex gap-1 rounded-[6px] bg-surface p-1 max-sm:w-full"
+                  className="flex max-w-full gap-1 overflow-x-auto rounded-[6px] bg-surface p-1 [scrollbar-width:none] max-sm:w-full [&::-webkit-scrollbar]:hidden"
                 >
                   {hostel.groups.map((h, i) => (
                     <button
@@ -259,20 +259,30 @@ export function CampusFees({ campus }: { campus: Campus }) {
                       role="tab"
                       aria-selected={i === group}
                       onClick={() => setGroup(i)}
-                      className={`whitespace-nowrap rounded-[6px] px-4 py-2 text-[14px] font-semibold transition-colors duration-300 max-sm:flex-1 ${
+                      className={`shrink-0 whitespace-nowrap rounded-[6px] px-4 py-2 text-[14px] font-semibold transition-colors duration-300 max-sm:flex-1 ${
                         i === group
                           ? "bg-white text-[#0b0d12]"
                           : "text-body hover:text-ink"
                       }`}
                     >
-                      {/* on phones just the name, so both fit on one line */}
-                      <span className="max-sm:hidden">Accommodation for </span>
+                      {/* on phones just the name, so both fit on one line;
+                          named hostels (more than two) are just named */}
+                      {hostel.groups.length <= 2 && (
+                        <span className="max-sm:hidden">Accommodation for </span>
+                      )}
                       {h.name}
                     </button>
                   ))}
                 </div>
                 <span className="text-[13px] text-white/75">{g.basis}</span>
               </div>
+
+              {/* how a unit is laid out, when the hostel gives it */}
+              {g.layout && (
+                <div className="mt-5">
+                  <Facts title="Layout" items={g.layout} />
+                </div>
+              )}
 
               {/* a card per room */}
               <ul
@@ -288,20 +298,35 @@ export function CampusFees({ campus }: { campus: Campus }) {
                       {r.occupancy}
                     </p>
                     <dl className="mt-4 grid grid-cols-2 gap-3">
-                      <div>
-                        <dt className="text-[12px] text-muted">
-                          Non-AC / year
-                        </dt>
-                        <dd className="mt-0.5 font-display text-[18px] font-medium text-ink">
-                          {r.nonAc}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-[12px] text-muted">AC / year</dt>
-                        <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
-                          {r.ac}
-                        </dd>
-                      </div>
+                      {r.fee ? (
+                        <div className="col-span-2">
+                          <dt className="text-[12px] text-muted">
+                            Fee / year (inclusive)
+                          </dt>
+                          <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
+                            {r.fee}
+                          </dd>
+                        </div>
+                      ) : (
+                        <>
+                          <div>
+                            <dt className="text-[12px] text-muted">
+                              Non-AC / year
+                            </dt>
+                            <dd className="mt-0.5 font-display text-[18px] font-medium text-ink">
+                              {r.nonAc}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-[12px] text-muted">
+                              AC / year
+                            </dt>
+                            <dd className="mt-0.5 font-display text-[18px] font-medium text-accent">
+                              {r.ac}
+                            </dd>
+                          </div>
+                        </>
+                      )}
                     </dl>
                     {r.acNote && (
                       <p className="mt-2 text-[12px] text-body">{r.acNote}</p>
@@ -313,10 +338,12 @@ export function CampusFees({ campus }: { campus: Campus }) {
                           <dd className="text-right text-ink">{r.location}</dd>
                         </div>
                       )}
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-muted">Washroom</dt>
-                        <dd className="text-right text-ink">{r.washroom}</dd>
-                      </div>
+                      {r.washroom && (
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-muted">Washroom</dt>
+                          <dd className="text-right text-ink">{r.washroom}</dd>
+                        </div>
+                      )}
                     </dl>
                   </li>
                 ))}
@@ -324,17 +351,26 @@ export function CampusFees({ campus }: { campus: Campus }) {
 
               <div className="mt-6 grid gap-6 lg:grid-cols-3">
                 <Facts title="Included in the annual fee" items={g.included} />
-                <div>
-                  <h4 className="text-[14px] font-medium text-white">
-                    {hostel.laundry.title}
-                  </h4>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/85">
-                    {hostel.laundry.free}
-                  </p>
-                  <p className="mt-2 text-[13px] leading-relaxed text-white/85">
-                    {hostel.laundry.paid}
-                  </p>
-                </div>
+                {hostel.laundry && (
+                  <div>
+                    <h4 className="text-[14px] font-medium text-white">
+                      {hostel.laundry.title}
+                    </h4>
+                    <p className="mt-2 text-[13px] leading-relaxed text-white/85">
+                      {hostel.laundry.free}
+                    </p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-white/85">
+                      {hostel.laundry.paid}
+                    </p>
+                  </div>
+                )}
+                {g.extras && (
+                  <div className="space-y-5">
+                    {g.extras.map((c) => (
+                      <Facts key={c.title} title={c.title} items={c.items} />
+                    ))}
+                  </div>
+                )}
                 <div className="space-y-5">
                   {hostel.common.map((c) => (
                     <Facts key={c.title} title={c.title} items={c.items} />

@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Play, Quote } from "lucide-react";
+import { ArrowRight, Play, Quote } from "lucide-react";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { VideoPlayer, type Video } from "@/components/site/VideoPlayer";
 
@@ -89,6 +89,18 @@ const FLUTED = [
 
 const TILE = "relative overflow-hidden rounded-[6px]";
 
+/** every tile's border: the site's line colour (--line), drawn as an inset
+ *  frame above the tile's photo or fill so it shows all the way round,
+ *  corners included */
+function TileFrame() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-10 rounded-[6px] shadow-[inset_0_0_0_1px_var(--line)] group-focus-visible:shadow-[inset_0_0_0_2px_var(--accent)]"
+    />
+  );
+}
+
 /** a video tile: the thumbnail filling it, dark at the foot, its title and a
  *  red play button there; opens the video in the pop-up player */
 function VideoTile({
@@ -110,7 +122,7 @@ function VideoTile({
       data-tile
       onClick={() => onOpen(v)}
       aria-label={`Play: ${v.name}`}
-      className={`group ${TILE} bg-[#141416] text-left outline-none ring-1 ring-inset ring-white/10 focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+      className={`group ${TILE} bg-[#141416] text-left outline-none ${className}`}
     >
       <Image
         src={v.thumb}
@@ -143,6 +155,7 @@ function VideoTile({
           <Play size={15} fill="currentColor" strokeWidth={0} className="translate-x-[1px]" />
         </span>
       </span>
+      <TileFrame />
     </button>
   );
 }
@@ -161,7 +174,7 @@ function QuoteTile({
     <figure
       data-tile
       className={`${TILE} flex flex-col justify-between gap-4 p-3.5 sm:gap-5 sm:p-5 lg:p-6 ${
-        red ? "bg-accent text-white" : "bg-[#141416] text-white ring-1 ring-inset ring-white/10"
+        red ? "bg-accent text-white" : "bg-[#141416] text-white"
       } ${className}`}
     >
       <blockquote>
@@ -191,6 +204,7 @@ function QuoteTile({
           </span>
         </span>
       </figcaption>
+      <TileFrame />
     </figure>
   );
 }
@@ -322,6 +336,12 @@ export function GetStarted() {
             />
             <span className="relative z-[2] inline-flex items-center gap-2 whitespace-nowrap rounded-[5px] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0b0d12] transition-colors group-hover/cta:bg-white/90">
               Apply Now
+              <ArrowRight
+                size={16}
+                strokeWidth={2.2}
+                aria-hidden
+                className="transition-transform duration-300 group-hover/cta:translate-x-1"
+              />
             </span>
           </Link>
         </div>

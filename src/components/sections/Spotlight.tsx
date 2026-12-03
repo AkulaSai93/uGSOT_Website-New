@@ -237,9 +237,9 @@ export function Spotlight() {
                     aria-hidden
                     className="absolute inset-0 grid place-items-center"
                   >
-                    <span className="grid size-16 place-items-center rounded-full bg-white text-[#0b0d12] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110 sm:size-20">
+                    <span className="grid size-12 place-items-center rounded-[4px] bg-accent text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110 sm:size-14">
                       <Play
-                        size={24}
+                        size={20}
                         fill="currentColor"
                         strokeWidth={0}
                         className="translate-x-[2px]"

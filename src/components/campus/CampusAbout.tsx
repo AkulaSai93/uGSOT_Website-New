@@ -35,10 +35,10 @@ function RibbonLockup({ campus }: { campus: Campus }) {
       <span className="flex items-center gap-2">
         {campus.logo && (
           <Image
-            src={campus.logo}
+            src={campus.logo.src}
             alt=""
-            width={440}
-            height={430}
+            width={campus.logo.width}
+            height={campus.logo.height}
             sizes="56px"
             className="h-6 w-auto"
           />
@@ -249,8 +249,8 @@ export function CampusAbout({ campus }: { campus: Campus }) {
         <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
           <div className="max-lg:order-2">
             <h3 className="font-display text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-snug tracking-[-0.02em] text-[var(--ab-fg)]">
-              Four decades of excellence on a{" "}
-              <span className="text-accent">70+ acre green campus</span>
+              {campus.tagline.text}{" "}
+              <span className="text-accent">{campus.tagline.accent}</span>
             </h3>
             <p className="mt-4 max-w-[420px] text-[15px] leading-[1.65] text-[var(--ab-body)]">
               {campus.summary}
@@ -259,11 +259,23 @@ export function CampusAbout({ campus }: { campus: Campus }) {
 
           {/* the university's main film (the virtual tour) in the middle;
               it opens in the player overlay */}
-          {main && (
-            <div className="max-lg:order-1">
+          <div className="max-lg:order-1">
+            {main ? (
               <MainFilm campus={campus} v={main} onPlay={setPlaying} />
-            </div>
-          )}
+            ) : (
+              // no film yet: the campus photo in its place, the same frame
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-sunken lg:aspect-[8/7]">
+                <Image
+                  src={campus.poster}
+                  alt={`${campus.name} campus`}
+                  fill
+                  quality={90}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+          </div>
 
           <ul className="max-lg:order-3">
             {LINKS.map((l, i) => (
@@ -445,10 +457,10 @@ function MainFilm({
       />
       <span
         aria-hidden
-        className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-surface text-ink transition-all duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-white lg:size-[72px]"
+        className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[4px] bg-accent text-white transition-all duration-300 group-hover:scale-110 lg:size-14"
       >
         <Play
-          size={22}
+          size={20}
           fill="currentColor"
           strokeWidth={0}
           className="translate-x-[1px]"

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, GraduationCap, MapPin } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { SOT_URL } from "@/components/site/contact";
 
 /**
  * "Campuses"
@@ -62,7 +61,7 @@ const CAMPUSES = [
         text: "AI-First B.Tech in Computer Science with upGrad School of Technology",
       },
     ],
-    href: `${SOT_URL}/university/adypu`,
+    href: "/university/adypu",
   },
 ] as const;
 

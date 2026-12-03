@@ -64,10 +64,8 @@ function RibbonLockup({ campus }: { campus: Campus }) {
   );
 }
 
-/** the section's colours, light and dark: it fades to dark while it holds
- *  the middle of the screen (as the faculty section does) */
-const LIGHT = {
-  // the site is dark throughout now, so "light" is the same dark ground
+/** the section's colours, on the site's dark ground */
+const COLORS = {
   "--ab-bg": "#0b0b0c",
   "--ab-fg": "#ffffff",
   "--ab-body": "rgba(255,255,255,0.68)",
@@ -75,20 +73,7 @@ const LIGHT = {
   "--ab-chip": "#121214",
   "--heading-fg": "#ffffff",
   "--heading-muted": "rgba(255,255,255,0.68)",
-};
-const DARK = {
-  "--ab-bg": "#0b0b0c",
-  "--ab-fg": "#ffffff",
-  "--ab-body": "rgba(229,229,229,0.8)",
-  "--ab-line": "rgba(255,255,255,0.16)",
-  "--ab-chip": "#111216",
-  "--heading-fg": "#ffffff",
-  "--heading-muted": "rgba(229,229,229,0.8)",
-};
-
-/** whether the section fades to dark on scroll (keep in step with "about"
- *  in Navbar's DARK_SECTIONS, so the nav turns dark with it) */
-const FADE_TO_DARK = true;
+} as React.CSSProperties;
 
 /** the right-hand links in the intro: the page's own sections */
 const LINKS = [
@@ -127,42 +112,6 @@ export function CampusAbout({ campus }: { campus: Campus }) {
   const [playing, setPlaying] = useState<Video | null>(null);
   const items = campus.facilities[group].items;
 
-  // fades to black when the section reaches the middle of the screen and
-  // back to white as you leave, measured live on every scroll; the nav
-  // follows (Navbar's DARK_SECTIONS)
-  useGSAP(
-    () => {
-      const el = root.current;
-      if (!el || !FADE_TO_DARK) return;
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      let dark: boolean | null = null;
-      const check = () => {
-        const r = el.getBoundingClientRect();
-        const now =
-          r.top < window.innerHeight * 0.55 &&
-          r.bottom > window.innerHeight * 0.45;
-        if (now !== dark) {
-          dark = now;
-          gsap.to(el, {
-            ...(now ? DARK : LIGHT),
-            duration: reduced ? 0 : 0.6,
-            ease: "power2.out",
-            overwrite: true,
-          });
-        }
-      };
-      check();
-      window.addEventListener("scroll", check, { passive: true });
-      window.addEventListener("resize", check);
-      return () => {
-        window.removeEventListener("scroll", check);
-        window.removeEventListener("resize", check);
-      };
-    },
-    { scope: root },
-  );
   const main = campus.videos[0];
 
   // the bento wipes in whenever the group changes (and on first arrival)
@@ -217,7 +166,7 @@ export function CampusAbout({ campus }: { campus: Campus }) {
       ref={root}
       id="about"
       className="overflow-x-clip bg-[var(--ab-bg)] py-8 lg:py-20"
-      style={LIGHT as React.CSSProperties}
+      style={COLORS}
     >
       {/* the university × upGrad School of Technology, in white on a
           slim, full-width red ribbon running right to left, edge to edge

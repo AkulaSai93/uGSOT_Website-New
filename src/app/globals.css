@@ -267,15 +267,6 @@ html {
   }
 }
 
-/* Film grain (from the 3D prologue, Figma node 47:145), used by the inner
-   pages' page grain and the campus glass glow */
-.scene-grain {
-  background-image: url("/images/scene/grain.png");
-  background-repeat: repeat;
-  background-size: 220px 220px;
-  opacity: 0.08;
-}
-
 /* ICPC / IAIB slides: the current slide's bar fills over its play time,
    then the next slide comes in (StoryICPC listens for the end). */
 @keyframes icpc-play {

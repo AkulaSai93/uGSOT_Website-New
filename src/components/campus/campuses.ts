@@ -21,8 +21,6 @@ export type Campus = {
   programme: { lead: string; accent: string; tail?: string };
   tracks: string[];
   approvals: string[];
-  /** the campus film (Vimeo, played as a silent background), if it has one */
-  vimeo?: string;
   /** a still of the campus (the about section's picture) */
   poster: string;
   /** the hero film's own first frame, shown until the film plays, so the
@@ -32,9 +30,7 @@ export type Campus = {
       plays at once (the full tour stays on Vimeo, in the about section) */
   heroVideo?: string;
   facts: { label: string; value: string; note: string }[];
-  /** the university page's own "about" copy, a paragraph each */
-  about: string[];
-  /** a short version of it, two sentences, for the about section's intro */
+  /** the university in two sentences, for the about section's intro */
   summary: string;
   /** the about section's line over the summary, its accent words in red */
   tagline: { text: string; accent: string };
@@ -109,7 +105,6 @@ export const CAMPUSES: Campus[] = [
     },
     tracks: ["GenAI & ML", "Quantum Computing", "Full Stack Development"],
     approvals: ["UGC Recognized", "AICTE Approved", "NAAC A+ Accredited"],
-    vimeo: "1145880959",
     poster: "/images/campuses/ssahe.webp",
     filmPoster: "/images/campuses/ssahe/film-start.jpg",
     heroVideo: "/videos/campuses/ssahe-hero.mp4",
@@ -126,10 +121,6 @@ export const CAMPUSES: Campus[] = [
     tagline: { text: "Four decades of excellence on a", accent: "70+ acre green campus" },
     summary:
       "Over four decades of academic excellence on a 70+ acre green campus in Tumkuru, with 85+ institutions, its own incubation centre and an alumni network of 45,000+ engineers.",
-    about: [
-      "Sri Siddhartha Academy of Higher Education (SSAHE) is a university built on over four decades of academic excellence, nestled on a sprawling 70+ acre green campus in Tumkuru, Karnataka. Since its inception, SSAHE has grown into one of the most comprehensive and respected academic ecosystems in South India, home to 85+ institutions spanning engineering, medicine, dentistry, and management.",
-      "The university has a dedicated Entrepreneurship Development Cell and the Siddhartha Incubation Center, where students are actively encouraged to think like founders, take risks, and turn their ideas into reality. A strong record of performance in national-level hackathons further reflects the university's commitment to nurturing students who build technology. SSAHE also boasts a powerful alumni network of over 45,000 engineers, 8,000 doctors, and 2,000 dentists.",
-    ],
     videos: [
       { title: "Virtual Tour", vimeo: "1145880959", thumb: "video-main" },
       {
@@ -403,9 +394,6 @@ export const CAMPUSES: Campus[] = [
     tagline: { text: "An AI-first B.Tech in", accent: "Pune, Maharashtra" },
     summary:
       "A NAAC A accredited university in Pune, one of India's leading tech and startup hubs, offering the AI-first B.Tech in Computer Science & Engineering with upGrad School of Technology.",
-    about: [
-      "Ajeenkya DY Patil University is a NAAC A accredited university in Pune, Maharashtra, one of India's leading tech and startup hubs. With upGrad School of Technology it offers the AI-first B.Tech in Computer Science & Engineering (AI), with tracks in GenAI & ML, Quantum Computing and Full Stack Development.",
-    ],
     videos: [],
     fees: {
       intro:

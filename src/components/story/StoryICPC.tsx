@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play, Sun, X } from "lucide-react";
 import { gsap } from "gsap";
@@ -88,6 +89,9 @@ function LatestTicker() {
   );
 }
 
+/** the slide photos' widths: up to 520px across (300px on phones) */
+const PHOTO_SIZES = "(min-width: 640px) 520px, 300px";
+
 /** seconds each slide stays before the next comes in */
 const PLAY = 3;
 
@@ -162,7 +166,7 @@ const SLIDES: Slide[] = [
     link: { label: "Explore IAIB", href: "https://sot.upgrad.com/events/iaib" },
   },
   {
-    // the Figuring Out episode (as in the IIT Race section further down)
+    // the Figuring Out episode (as in the Spotlight section)
     key: "IIT Race",
     logo: (
       <span className="flex items-center gap-4">
@@ -354,13 +358,12 @@ export function StoryICPC() {
                 tabIndex={i === slide ? 0 : -1}
                 className="group relative mt-4 aspect-[16/9] w-full max-w-[min(300px,40svh)] overflow-hidden rounded-[10px] ring-1 ring-white/10 sm:mt-6 sm:max-w-[min(520px,62svh)]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={sl.img}
                   alt={sl.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  fill
+                  sizes={PHOTO_SIZES}
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   style={{ objectPosition: sl.pos }}
                 />
                 <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/15">
@@ -388,13 +391,12 @@ export function StoryICPC() {
                 data-icpc-photo={i === 0 || undefined}
                 className="relative mt-4 aspect-[16/9] w-full max-w-[min(300px,40svh)] sm:mt-6 sm:max-w-[min(520px,62svh)] overflow-hidden rounded-t-[10px] [mask-image:linear-gradient(to_bottom,#000_45%,transparent_96%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_45%,transparent_96%)]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={sl.img}
                   alt={sl.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 size-full object-cover"
+                  fill
+                  sizes={PHOTO_SIZES}
+                  className="object-cover"
                   style={{ objectPosition: sl.pos }}
                 />
               </div>

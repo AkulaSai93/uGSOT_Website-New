@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { preconnect } from "react-dom";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -15,8 +14,6 @@ import { CompanyLogos } from "@/components/site/CompanyLogos";
 import type { Campus } from "./campuses";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const VIMEO = "https://player.vimeo.com";
 
 /** split a title into two lines of about the same length, at a space */
 function twoLines(text: string): [string, string] {
@@ -42,11 +39,10 @@ function twoLines(text: string): [string, string] {
  * two calls exactly (Apply Now with its moving border, the frosted-glass
  * Download Brochure, both magnetic) and the UGC and AICTE approvals as one quiet line; on the right,
  * the university and "Built by people who've worked at" with the company
- * logos running. Stacked and centred below lg. Behind it, the university's
- * own Virtual Tour (its first video, the one its About section plays),
- * silent and looping: its opening served from this site when the campus has
- * one (heroVideo, so it plays at once), otherwise as a Vimeo background over
- * the campus photo; under a dark overlay so the copy reads.
+ * logos running. Stacked and centred below lg. Behind it, the campus's
+ * film when it has one (heroVideo: a short silent loop served from this
+ * site, so it plays at once), otherwise the campus photo; under a dark
+ * overlay so the copy reads.
  * Then the facts (duration, campus, eligibility, age) as a strip under it.
  *
  * Motion (GSAP, lib/motion heroIntro): the film settles out of the dark,
@@ -56,65 +52,6 @@ function twoLines(text: string): [string, string] {
  */
 export function CampusHero({ campus }: { campus: Campus }) {
   const root = useRef<HTMLElement>(null);
-  // the tour starts loading with the page (its player is in the server
-  // HTML, and the connections to Vimeo are opened early); the campus photo
-  // stays in front until Vimeo says the film is actually playing, so there
-  // is never an empty grey player on screen
-  // (only for a campus without its own hero video)
-  if (!campus.heroVideo) {
-    preconnect(VIMEO);
-    preconnect("https://i.vimeocdn.com");
-    preconnect("https://f.vimeocdn.com");
-    preconnect("https://vod-adaptive-ak.vimeocdn.com");
-  }
-  const film = campus.videos[0];
-  const filmRef = useRef<HTMLIFrameElement>(null);
-  const [filmOn, setFilmOn] = useState(false);
-
-  useEffect(() => {
-    const frame = filmRef.current;
-    if (!frame) return;
-    // ask the player to report playback (Vimeo's postMessage API). The
-    // player may load before or after this runs, and a request sent before
-    // it is listening is lost, so ask on "ready" and keep asking every half
-    // second until it answers
-    const listen = () =>
-      ["play", "timeupdate", "playProgress"].forEach((value) =>
-        frame.contentWindow?.postMessage(
-          JSON.stringify({ method: "addEventListener", value }),
-          VIMEO,
-        ),
-      );
-    let heard = false;
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== VIMEO || e.source !== frame.contentWindow) return;
-      let data: { event?: string; data?: { seconds?: number } } = {};
-      try {
-        data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
-      } catch {
-        return;
-      }
-      heard = true;
-      if (data.event === "ready") listen();
-      else if (
-        data.event === "play" ||
-        ((data.event === "timeupdate" || data.event === "playProgress") &&
-          (data.data?.seconds ?? 0) > 0)
-      )
-        setFilmOn(true);
-    };
-    window.addEventListener("message", onMessage);
-    listen();
-    const retry = window.setInterval(() => {
-      if (heard) window.clearInterval(retry);
-      else listen();
-    }, 500);
-    return () => {
-      window.clearInterval(retry);
-      window.removeEventListener("message", onMessage);
-    };
-  }, []);
-
   // the facts strip sits across the hero's foot, half on the hero and half
   // below it: its half height, kept as --half, sets how far it is pulled up
   // and how much room the hero keeps for it
@@ -161,14 +98,12 @@ export function CampusHero({ campus }: { campus: Campus }) {
     >
       {/* the first screen, edge to edge */}
       <div className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#0b0b0c] pb-[calc(var(--half,52px)+40px)] pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
-        {/* the university's Virtual Tour, behind everything: the campus
-            photo until the film starts, then the film, sized to cover the
-            hero whatever its shape. It fills the hero from its top edge,
-            running behind the see-through nav bar (no dark strip above it) */}
+        {/* behind everything, the film or the campus photo, covering the
+            hero from its top edge, behind the see-through nav bar */}
         <div
           aria-hidden
           data-hero-bg
-          className="pointer-events-none absolute inset-0 -z-20 [container-type:size]"
+          className="pointer-events-none absolute inset-0 -z-20"
         >
           {campus.heroVideo ? (
             // the film's opening, served from this site: a 30-second, 4 MB
@@ -193,20 +128,6 @@ export function CampusHero({ campus }: { campus: Campus }) {
               priority
               sizes="100vw"
               className="object-cover"
-            />
-          )}
-          {film && !campus.heroVideo && (
-            <iframe
-              src={`https://player.vimeo.com/video/${film.vimeo}?background=1&autoplay=1&loop=1&muted=1&dnt=1`}
-              title={`${film.title} (background)`}
-              allow="autoplay; fullscreen; picture-in-picture"
-              tabIndex={-1}
-              ref={filmRef}
-              // scaled up a little: the tour has black letterbox bars cut into
-              // its 16:9 frame, which this pushes out of view
-              className={`absolute left-1/2 top-1/2 h-[max(100cqh,56.25cqw)] w-[max(100cqw,177.78cqh)] -translate-x-1/2 -translate-y-1/2 scale-[1.2] border-0 transition-opacity duration-1000 ${
-                filmOn ? "opacity-100" : "opacity-0"
-              }`}
             />
           )}
         </div>

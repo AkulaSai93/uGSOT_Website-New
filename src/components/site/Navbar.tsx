@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
 import {
@@ -26,7 +25,7 @@ import { Logo } from "./Logo";
 import { SOCIAL } from "./socials";
 import { PHONE, SOT_URL } from "@/components/site/contact";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 
 const NAV_LINKS = [

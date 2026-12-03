@@ -62,10 +62,9 @@ async function Campus({
   if (!campus) notFound();
   return (
     // a campus page is a run of short sections, so they sit closer than on
-    // the home page: every section after the hero gets less padding, and
-    // every section heading the size of "Campus Facilities" (the shared home
-    // sections too, on this page only)
-    <div className="[--section-heading-size:clamp(1.25rem,2vw,1.75rem)] [&>section:not(:first-child)]:py-6 lg:[&>section:not(:first-child)]:py-12">
+    // the home page (every section after the hero gets less padding); the
+    // section headings keep the home page's size
+    <div className="[&>section:not(:first-child)]:py-6 lg:[&>section:not(:first-child)]:py-12">
       <CampusHero campus={campus} />
       <AlumniCompanies />
       <CampusRecognitions campus={campus} />

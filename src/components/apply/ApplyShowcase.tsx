@@ -116,7 +116,7 @@ function SlideBody({ slide }: { slide: Slide }) {
   if (slide.kind === "headline") {
     return (
       <>
-        <h2 className="max-w-[520px] font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
+        <h2 className="max-w-[520px] font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
           {slide.title}
         </h2>
         <p className="mt-3 max-w-[440px] text-[14.5px] leading-[1.55] text-white/75">
@@ -161,7 +161,7 @@ function SlideBody({ slide }: { slide: Slide }) {
 
   return (
     <>
-      <h2 className="max-w-[520px] font-display text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
+      <h2 className="max-w-[520px] font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white">
         {slide.title}
       </h2>
       <dl className="mt-5 grid max-w-[560px] grid-cols-3 gap-2 sm:mt-6 sm:gap-3">

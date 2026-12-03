@@ -248,7 +248,7 @@ export function CampusAbout({ campus }: { campus: Campus }) {
         </div>
 
         {/* the campus, a group at a time */}
-        <h3 className="mt-14 text-center font-display text-[clamp(1.25rem,2vw,1.75rem)] font-medium tracking-[-0.025em] text-[var(--ab-fg)] lg:mt-24">
+        <h3 className="mt-14 text-center font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.025em] text-[var(--ab-fg)] lg:mt-24">
           Campus <span className="text-accent">Facilities</span>
         </h3>
 

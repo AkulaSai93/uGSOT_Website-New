@@ -52,9 +52,10 @@ function twoLines(text: string): [string, string] {
  */
 export function CampusHero({ campus }: { campus: Campus }) {
   const root = useRef<HTMLElement>(null);
-  // the facts strip sits across the hero's foot, half on the hero and half
-  // below it: its half height, kept as --half, sets how far it is pulled up
-  // and how much room the hero keeps for it
+  // from lg the facts strip sits across the hero's foot, half on the hero
+  // and half below it: its half height, kept as --half, sets how far it is
+  // pulled up and how much room the hero keeps for it (on phones it simply
+  // follows the hero, below the first screen)
   useEffect(() => {
     const sec = root.current;
     const strip = sec?.querySelector<HTMLElement>("[data-facts]");
@@ -96,8 +97,9 @@ export function CampusHero({ campus }: { campus: Campus }) {
       aria-labelledby="campus-title"
       className="relative bg-canvas"
     >
-      {/* the first screen, edge to edge */}
-      <div className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#0b0b0c] pb-[calc(var(--half,52px)+40px)] pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
+      {/* the first screen, edge to edge (on phones, the screen under the
+          36px announcement strip, so the logos end above the fold) */}
+      <div className="relative isolate flex min-h-[calc(100svh-36px)] flex-col justify-end overflow-hidden lg:min-h-[100svh] bg-[#0b0b0c] pb-8 pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
         {/* behind everything, the film or the campus photo, covering the
             hero from its top edge, behind the see-through nav bar */}
         <div
@@ -150,13 +152,13 @@ export function CampusHero({ campus }: { campus: Campus }) {
             right. Stacked and centred below lg */}
         <div
           data-hero-copy
-          className="container-page grid w-full items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
+          className="container-page grid w-full items-end gap-7 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
         >
           <div className="text-center lg:text-left">
             <h1
               id="campus-title"
               data-hero-line
-              className="font-display text-[clamp(1.3rem,6.2vw,2.6rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-white lg:text-[clamp(2.1rem,3.6vw,3.5rem)]"
+              className="font-display text-[clamp(1.4rem,6.9vw,2.8rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-white lg:text-[clamp(2.1rem,3.6vw,3.5rem)]"
             >
               {/* always two even lines, each kept whole; the size scales
                   with the screen so both fit */}
@@ -248,7 +250,7 @@ export function CampusHero({ campus }: { campus: Campus }) {
 
       {/* the facts, as a strip at the hero's foot, on the page's own
           near-black, pulled up a little into the hero */}
-      <div className="container-page relative z-10 mt-[calc(var(--half,52px)*-1-16px)] lg:mt-[calc(var(--half,52px)*-1-28px)]">
+      <div className="container-page relative z-10 mt-6 lg:mt-[calc(var(--half,52px)*-1-28px)]">
         <dl
           data-facts
           data-hero-late

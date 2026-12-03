@@ -339,11 +339,9 @@ export function AdmissionProcess() {
           >
             <h2
               id="process-title"
-              className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.045em] text-[var(--ap-fg)]"
+              className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.03em] text-[var(--ap-fg)]"
             >
-              Admission
-              <br />
-              Process
+              Admission Process
             </h2>
             <div className="lg:pb-3">
               <p className="max-w-[440px] text-[15.5px] leading-[1.65] text-[var(--ap-body)] lg:text-[16px]">

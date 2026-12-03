@@ -227,7 +227,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
   useEffect(() => {
     const check = () => {
       const h = window.innerHeight;
-      setHeroTop(!!document.getElementById("hero") && window.scrollY < h * 0.3);
+      setHeroTop(!!document.querySelector("#hero, #campus-hero") && window.scrollY < h * 0.3);
     };
     check();
     window.addEventListener("scroll", check, { passive: true });

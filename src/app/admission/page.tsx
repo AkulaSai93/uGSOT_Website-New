@@ -28,8 +28,9 @@ export default function AdmissionPage() {
       <Navbar links={false} />
       {/* the page sits above the footer and slides up off it, as on the home page */}
       <main className="relative z-10 min-h-svh flex-1 bg-canvas">
-        {/* a run of short sections, spaced and headed as on the university page */}
-        <div className="[--section-heading-size:clamp(1.25rem,2vw,1.75rem)] [&>section:not(:first-child)]:py-6 lg:[&>section:not(:first-child)]:py-12">
+        {/* a run of short sections, spaced as on the university page; the
+            section headings keep the site's size */}
+        <div className="[&>section:not(:first-child)]:py-6 lg:[&>section:not(:first-child)]:py-12">
           <AdmissionHero />
           <AdmissionProcess />
           <CampusFees campus={ssahe} />

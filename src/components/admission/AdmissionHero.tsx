@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -19,18 +19,20 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * for 2026", the welcome line, the eligibility criteria, the admissions
  * number and Apply Now.
  *
- * One dark screen tall on desktop: the copy centred at the top (the label,
- * the headline, the welcome line, the two calls and the eligibility as a row
- * of small checks); under it the scene, a Figma AI render of a student with
- * an open laptop stepping out of a ring of light (images/admission/
- * hero-student), its edges fading into the black and its foot under a deep
- * overlay. On phones the scene comes first, cropped to the student, and the
- * copy follows over its faded foot.
+ * One dark screen tall on desktop: a huge stacked headline on the left
+ * ("ADMISSIONS / OPEN / 2026", the year in upGrad red), the welcome line and
+ * the two calls at its foot; on the right, a tilted wall of portrait photo
+ * cards (the photos from the home page's cards) in five columns that
+ * drift up and down at their own pace, alternating direction. The photos are
+ * shuffled on every visit, so the wall is different each time. The eligibility
+ * sits bottom right as a short list of checks.
  *
- * Motion (GSAP, lib/motion heroIntro): the scene settles out of the dark,
- * the headline rises in word by word and the rest out of a soft blur. On
- * scroll (scrubbed) the copy drifts up and fades and the scene zooms in
- * slowly. Reduced motion: shown as they are.
+ * On phones the wall comes first, as a band under the navbar fading at its
+ * top and foot, and the copy follows below it, centred.
+ *
+ * Motion: the wall's columns loop with CSS (paused on hover, held still under
+ * reduced motion); the copy enters with lib/motion heroIntro; on scroll the
+ * copy drifts up and fades while the wall leans further back.
  */
 const ELIGIBILITY = [
   "Below 20 years of age before July 2026",
@@ -38,8 +40,75 @@ const ELIGIBILITY = [
   "Passed 12th in 2024/2025 or appearing in 2026",
 ];
 
+type Photo = string;
+
+/** the card photos: only the photos the home page's own cards use (pathways,
+ *  campuses, specialisations, legacy, ICPC), no testimonial photos */
+const PHOTOS: Photo[] = [
+  "/pathways/career.jpg",
+  "/pathways/research.jpg",
+  "/pathways/startup.jpg",
+  "/images/campuses/photos/adypu.webp",
+  "/images/campuses/photos/ssahe.webp",
+  "/images/specializations/v11/aiml.jpg",
+  "/images/specializations/v11/blockchain.jpg",
+  "/images/specializations/v11/cloud.jpg",
+  "/images/specializations/v11/cybersecurity.jpg",
+  "/images/specializations/v11/quantum.jpg",
+  "/images/specializations/v11/webdev.jpg",
+  "/images/legacy/internships-clean.webp",
+  "/images/legacy/learners-clean.webp",
+  "/images/legacy/placements-clean.webp",
+  "/images/icpc/team.webp",
+];
+
+const COLUMNS = 5;
+const PER_COLUMN = 5;
+/** seconds for one full loop, per column (different, so they never sync) */
+const SPEEDS = [46, 38, 52, 42, 48];
+
+/** the wall's loop: each column rises by half its height (its cards are
+ *  listed twice, so there is no seam); still under reduced motion */
+const WALL_CSS = `
+@keyframes adm-wall-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+.adm-wall-col { animation: adm-wall-loop 46s linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .adm-wall-col { animation: none; }
+}
+`;
+
+/** a fresh random order of the photos */
+function shuffle<T>(list: T[]): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** deal the photos into columns, PER_COLUMN each, wrapping round the pool */
+function deal(pool: Photo[]): Photo[][] {
+  return Array.from({ length: COLUMNS }, (_, c) =>
+    Array.from(
+      { length: PER_COLUMN },
+      (_, r) => pool[(c * PER_COLUMN + r) % pool.length],
+    ),
+  );
+}
+
 export function AdmissionHero() {
   const root = useRef<HTMLElement>(null);
+  // the server and the first client render share the listed order (so the
+  // markup matches); the shuffle happens once the page is in the browser
+  const [columns, setColumns] = useState(() => deal(PHOTOS));
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a one-off random order, browser only
+    setColumns(deal(shuffle(PHOTOS)));
+  }, []);
 
   useGSAP(
     () => {
@@ -57,8 +126,8 @@ export function AdmissionHero() {
               scrub: 0.6,
             },
           })
-          .to("[data-hero-copy]", { yPercent: -30, autoAlpha: 0 }, 0)
-          .to("[data-hero-zoom]", { scale: 1.12 }, 0);
+          .to("[data-hero-copy]", { yPercent: -18, autoAlpha: 0 }, 0)
+          .to("[data-hero-wall]", { yPercent: -10, scale: 1.06 }, 0);
       });
       return () => mm.revert();
     },
@@ -69,102 +138,125 @@ export function AdmissionHero() {
     <section
       ref={root}
       aria-labelledby="admission-title"
-      className="relative flex flex-col overflow-hidden bg-[#0b0b0c] pb-12 pt-[76px] lg:block lg:h-[max(100svh,760px)] lg:pb-0 lg:pt-[88px] [@media(min-width:1024px)_and_(max-height:820px)]:pt-[76px]"
+      className="relative isolate flex flex-col overflow-hidden bg-canvas pb-10 pt-[64px] lg:block lg:h-[max(100svh,760px)] lg:pb-0 lg:pt-[88px]"
     >
-      <div
-        data-hero-copy
-        className="container-page relative z-10 -mt-12 flex flex-col items-center text-center lg:mt-0"
-      >
-        <p
-          data-hero-line
-          className="inline-flex items-center gap-2 rounded-[4px] border border-white/[0.12] bg-white/[0.06] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />
-            <span className="relative size-2 rounded-full bg-accent" />
-          </span>
-          Admissions Open
-        </p>
-        <h1
-          id="admission-title"
-          data-hero-line
-          className="mt-3 max-w-[760px] text-balance font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.035em] text-white"
-        >
-          Admissions Open <span className="text-accent">for 2026</span>
-        </h1>
-        <p
-          data-hero-line
-          className="mt-4 max-w-[754px] text-balance text-[15.5px] leading-[1.6] text-white/70 lg:text-[16px]"
-        >
-          Welcome to uGSOT (upGrad School of Technology). Our admissions process
-          is designed to identify students with strong fundamentals, curiosity,
-          and the potential to grow into future tech leaders.
-        </p>
-
-        <div
-          data-hero-line
-          className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
-        >
-          <GlowButton
-            href="#process"
-            className="[&>span:last-child]:py-[10.5px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[16px]"
-          >
-            Apply Now
-            <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
-          </GlowButton>
-          <a
-            href={PHONE.href}
-            className="inline-flex items-center justify-center gap-2 rounded-[6px] border border-white/10 bg-white px-5 py-[11px] text-[15px] font-semibold text-[#0b0d12] transition-colors hover:bg-white/85 max-sm:w-full max-sm:py-[12.5px] max-sm:text-[16px]"
-          >
-            <Phone size={15} aria-hidden />
-            Call {PHONE.label}
-          </a>
-        </div>
-
-        {/* the eligibility */}
-        <ul
-          data-hero-line
-          className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px] text-white/70 max-sm:flex-col"
-        >
-          {ELIGIBILITY.map((t) => (
-            <li key={t} className="inline-flex items-center gap-1.5">
-              <span className="grid size-4 place-items-center rounded-full bg-accent text-white">
-                <Check size={10} strokeWidth={3} aria-hidden />
-              </span>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* the scene: a student with a laptop stepping out of a ring of light. On
-          desktop a wide 16:9 frame centred at the hero's foot, under the
-          copy (the ring rises just below it), its edges fading into the
-          black on every side but the bottom; on phones it comes first,
-          under the navbar, cropped to the student and the ring, fading at
-          the top and foot, with the copy rising over its foot, so it shows
-          on the first screen. */}
-      <div
-        data-hero-zoom
-        className="relative order-first h-[clamp(260px,80vw,380px)] w-full origin-bottom [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent_0%,#000_16%,#000_66%,transparent_100%),linear-gradient(90deg,transparent_0%,#000_8%,#000_92%,transparent_100%)] lg:order-none lg:h-auto lg:aspect-video lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_22%),linear-gradient(90deg,transparent_0%,#000_12%,#000_88%,transparent_100%)] lg:absolute lg:inset-x-0 lg:-bottom-[2%] lg:mx-auto lg:mt-0 lg:w-[min(1180px,72vw)]"
-      >
-        <div data-hero-photo data-hero-bg className="absolute inset-0">
-          <Image
-            src="/images/admission/hero-student.webp"
-            alt="A student carrying an open laptop, walking out of a glowing ring of light"
-            fill
-            priority
-            sizes="(min-width: 1024px) 72vw, 100vw"
-            className="origin-bottom object-cover object-[50%_62%] lg:object-center"
-          />
-        </div>
-      </div>
-
-      {/* the foot fades into the page's ground */}
+      <style>{WALL_CSS}</style>
+      {/* ------------------------------------------------ the photo wall */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-px z-[5] h-[38%] bg-[linear-gradient(180deg,rgba(11,11,12,0)_0%,rgba(11,11,12,0.55)_40%,rgba(11,11,12,0.88)_75%,#0b0b0c_100%)] lg:h-[34%]"
-      />
+        data-hero-bg
+        className="pointer-events-none relative h-[clamp(300px,90vw,420px)] w-full overflow-hidden lg:absolute lg:inset-0 lg:-z-10 lg:h-auto lg:w-auto lg:left-[34%] lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_32%)]"
+      >
+        <div data-hero-wall className="absolute inset-0">
+          <div className="absolute left-1/2 top-1/2 flex h-[170%] w-[150%] gap-4 [transform:translate(-50%,-50%)_rotate(-14deg)] sm:gap-5 lg:w-[120%]">
+            {columns.map((col, c) => (
+              <div
+                key={c}
+                className="relative flex-1 overflow-visible"
+                style={{ marginTop: c % 2 ? "6%" : 0 }}
+              >
+                <div
+                  className="adm-wall-col flex flex-col"
+                  style={{
+                    animationDuration: `${SPEEDS[c % SPEEDS.length]}s`,
+                    animationDirection: c % 2 ? "reverse" : "normal",
+                  }}
+                >
+                  {/* twice over, so the loop has no seam */}
+                  {[...col, ...col].map((p, i) => (
+                    <div key={`${p}-${i}`} className="shrink-0 pb-4 sm:pb-5">
+                      <figure className="relative aspect-[3/4] w-full overflow-hidden rounded-[10px] bg-white/[0.04] ring-1 ring-white/[0.08] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
+                        <Image
+                          src={p}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 16vw, 32vw"
+                          className="object-cover"
+                        />
+                        {/* a light dark wash, so every card sits in the theme */}
+                        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0)_45%,rgba(11,11,12,0.75)_100%)]" />
+                      </figure>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* the wall fades into the ground at its top and foot (and, on
+            desktop, at its left by the mask above); on phones it is dimmed
+            well under the copy */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#0b0b0c_0%,rgba(11,11,12,0)_18%,rgba(11,11,12,0)_78%,#0b0b0c_100%)] max-lg:bg-[linear-gradient(180deg,#0b0b0c_0%,rgba(11,11,12,0)_20%,rgba(11,11,12,0)_50%,#0b0b0c_92%)]" />
+        {/* a faint red glow behind the wall */}
+        <div className="absolute right-[10%] top-[20%] size-[480px] rounded-full bg-accent/10 blur-[120px]" />
+      </div>
+
+      {/* ------------------------------------------------------ the copy */}
+      <div
+        data-hero-copy
+        className="container-page relative -mt-6 flex h-full flex-col items-center justify-center gap-8 text-center lg:mt-0 lg:items-start lg:pb-12 lg:text-left"
+      >
+        <div>
+          <h1
+            id="admission-title"
+            data-hero-line
+            className="font-display text-[clamp(2.25rem,10vw,3.75rem)] font-medium leading-[0.95] tracking-[-0.045em] text-white lg:text-[min(6vw,11.5vh)]"
+          >
+            Admissions <br className="hidden lg:block" />
+            Open
+            <br />
+            <span className="text-accent">for 2026</span>
+          </h1>
+
+          {/* the eligibility, right under the heading */}
+          <ul
+            data-hero-line
+            className="mt-6 flex flex-col items-center gap-2 text-[14px] text-white/75 lg:items-start"
+          >
+            {ELIGIBILITY.map((t) => (
+              <li key={t} className="flex items-start gap-2 text-left">
+                <span className="mt-px grid size-4 shrink-0 place-items-center rounded-full bg-accent text-white">
+                  <Check size={10} strokeWidth={3} aria-hidden />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <div className="max-w-[520px]">
+            <p
+              data-hero-line
+              className="text-[15.5px] leading-[1.6] text-white/70 lg:text-[16px]"
+            >
+              Welcome to uGSOT (upGrad School of Technology). Our admissions
+              process is designed to identify students with strong fundamentals,
+              curiosity, and the potential to grow into future tech leaders.
+            </p>
+            <div
+              data-hero-line
+              className="mt-6 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center lg:justify-start"
+            >
+              <GlowButton
+                href="#process"
+                className="[&>span:last-child]:py-[10.5px] max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center max-sm:[&>span:last-child]:py-3 max-sm:[&>span:last-child]:text-[16px]"
+              >
+                Apply Now
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
+              </GlowButton>
+              <a
+                href={PHONE.href}
+                className="inline-flex items-center justify-center gap-2.5 rounded-[6px] border border-white/25 bg-white/[0.08] px-6 py-[11px] text-[15px] font-semibold text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/[0.14] max-sm:w-full max-sm:py-[12.5px] max-sm:text-[16px]"
+              >
+                <Phone size={16} strokeWidth={2} aria-hidden />
+                Call {PHONE.label}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

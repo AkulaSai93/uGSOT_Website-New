@@ -335,27 +335,27 @@ export function AdmissionProcess() {
           {/* the headline, and the lead-in with Apply */}
           <div
             data-head
-            className="relative grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-16"
+            className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
           >
-            <h2
-              id="process-title"
-              className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.03em] text-[var(--ap-fg)]"
-            >
-              Admission Process
-            </h2>
-            <div className="lg:pb-3">
-              <p className="max-w-[440px] text-[15.5px] leading-[1.65] text-[var(--ap-body)] lg:text-[16px]">
+            <div>
+              <h2
+                id="process-title"
+                className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.03em] text-[var(--ap-fg)]"
+              >
+                Admission Process
+              </h2>
+              <p className="mt-3 max-w-[440px] text-[15.5px] leading-[1.65] text-[var(--ap-body)] lg:text-[16px]">
                 A simple, transparent journey from application to admission.
               </p>
-              <GlowButton
-                href="/apply"
-                streak="#ffffff"
-                className="mt-6 max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center"
-              >
-                Apply Now
-                <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
-              </GlowButton>
             </div>
+            <GlowButton
+              href="/apply"
+              streak="#ffffff"
+              className="shrink-0 max-sm:w-full max-sm:[&>span:last-child]:w-full max-sm:[&>span:last-child]:justify-center"
+            >
+              Apply Now
+              <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
+            </GlowButton>
           </div>
 
           {/* the steps, a render beside the text, sides swapping */}

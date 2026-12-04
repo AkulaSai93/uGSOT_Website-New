@@ -22,73 +22,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * white, that build up from the bottom as the section scrolls in and keep
  * flickering softly (Mosaic below).
  *
- * Across the top, a "Latest at uGSOT" ticker runs the school's news right
- * to left; it starts at the section's top edge and stays pinned under the
- * nav while the section scrolls past.
- *
  * The facts are uGSOT's (its LinkedIn ICPC post, as the site's earlier
  * "Early Wins" section had them): the first batch qualified for two ICPC
  * Asia regionals, Amritapuri and Kanpur, in its first semester.
  */
-/** the "Latest at uGSOT" ticker across the top of the section: what is
- *  happening now, each line from the site's own news (the slides below, the
- *  announcement strip, the testimonials and the campus pages) */
-const LATEST = [
-  "First batch qualifies for 2 ICPC Asia Regionals: Amritapuri and Kanpur",
-  "Ignite AI Buildathon: a free AI hackathon for Classes 9–12, ₹20 lakh prize pool",
-  "Applications open for the 2027 intake, deadline 9th Jan",
-  "Founding batch 2026–30 kicks off on campus",
-  "Vishwa Mohan on Figuring Out with Raj Shamani: Inside The IIT Race",
-  "B.Tech CSE (AI) now at Ajeenkya DY Patil University, Pune",
-  "Up to 100% scholarships through uGNET",
-];
-
-/** the ticker: a red "Latest" tag, then the lines running right to left,
- *  forever (paused on hover; still under reduced motion) */
-function LatestTicker() {
-  return (
-    <div className="sticky top-[var(--nav-h)] z-[3] w-full shrink-0 border-y border-white/10 bg-[#0b0b0c]/80 backdrop-blur-md">
-      <div className="flex items-center">
-        <span className="relative z-[1] flex shrink-0 items-center gap-1.5 self-stretch bg-accent px-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white sm:gap-2.5 sm:px-5 sm:text-[13px]">
-          <span aria-hidden className="relative flex size-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-white/70" />
-            <span className="relative size-2 rounded-full bg-white" />
-          </span>
-          {/* the label is set in capitals, but the name keeps its small u */}
-          <span>
-            Latest at <span className="normal-case">u</span>GSOT
-          </span>
-        </span>
-        <div className="marquee-mask min-w-0 flex-1">
-          <ul
-            className="marquee-track"
-            style={{ animationDuration: "60s" }}
-            aria-label="Latest at uGSOT"
-          >
-            {[0, 1].map((copy) => (
-              <li
-                key={copy}
-                aria-hidden={copy === 1 || undefined}
-                className="flex shrink-0 items-center"
-              >
-                {LATEST.map((line) => (
-                  <span
-                    key={line}
-                    className="flex items-center whitespace-nowrap py-2 font-display text-[15px] font-medium tracking-[-0.02em] text-white sm:py-3.5 sm:text-[22px] lg:text-[26px]"
-                  >
-                    <span className="px-4 sm:px-10">{line}</span>
-                    <span aria-hidden className="size-2 rotate-45 bg-accent sm:size-2.5" />
-                  </span>
-                ))}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** the slide photos' widths: up to 520px across (300px on phones) */
 const PHOTO_SIZES = "(min-width: 640px) 520px, 300px";
 
@@ -281,10 +218,9 @@ export function StoryICPC() {
       ref={root}
       id="icpc"
       aria-label="ICPC"
-      className="relative z-10 flex flex-col overflow-clip sm:h-svh sm:min-h-[640px]"
+      className="relative z-10 flex items-center overflow-hidden sm:h-svh sm:min-h-[640px]"
     >
       <Mosaic build={build} nudgeRef={nudgeRef} />
-      <LatestTicker />
       {/* a small switch, as stripe.com has, that moves the squares on to
           the next colour set; its sun takes the current colour */}
       <button
@@ -292,14 +228,14 @@ export function StoryICPC() {
         onClick={() => nudgeRef.current()}
         aria-label="Change the colours"
         title="Change the colours"
-        className="absolute right-5 top-[64px] z-[2] grid size-8 place-items-center rounded-[8px] sm:size-11 sm:rounded-[10px] border border-white/15 bg-white/[0.04] text-[color:var(--mosaic,#7f87f2)] backdrop-blur-sm transition-[border-color,transform] duration-300 hover:scale-105 hover:border-white/40 active:scale-95 sm:top-[calc(var(--nav-h)+84px)] lg:right-10"
+        className="absolute right-5 top-3 z-[2] grid size-8 place-items-center rounded-[8px] sm:size-11 sm:rounded-[10px] border border-white/15 bg-white/[0.04] text-[color:var(--mosaic,#7f87f2)] backdrop-blur-sm transition-[border-color,transform] duration-300 hover:scale-105 hover:border-white/40 active:scale-95 sm:top-[calc(var(--nav-h)+8px)] lg:right-10"
       >
         <Sun strokeWidth={2} aria-hidden className="size-4 sm:size-5" />
       </button>
 
       {/* the story, centred: one slide at a time, moving on every few
           seconds (ICPC, then IAIB), all in the same place */}
-      <div className="container-page relative z-[1] my-auto grid pb-[210px] pt-12 text-center sm:pb-[22svh] sm:pt-[calc(var(--nav-h)+24px)] lg:pb-[9svh]">
+      <div className="container-page relative z-[1] grid pb-[210px] pt-12 text-center sm:pb-[22svh] sm:pt-[calc(var(--nav-h)+8px)] lg:pb-[9svh]">
         {SLIDES.map((sl, i) => (
           <div
             key={sl.key}
@@ -407,7 +343,7 @@ export function StoryICPC() {
       </div>
 
       {/* which slide (tablets and up: top left; phones: under the picture) */}
-      {bars("absolute left-5 z-[2] hidden sm:top-[calc(var(--nav-h)+104px)] sm:flex lg:left-10")}
+      {bars("absolute left-5 z-[2] hidden sm:top-[calc(var(--nav-h)+24px)] sm:flex lg:left-10")}
 
       {playing && (
         <VideoPlayer video={playing} onClose={() => setPlaying(null)} />

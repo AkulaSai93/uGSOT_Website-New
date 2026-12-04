@@ -73,10 +73,10 @@ export function PostView({
     const el = document.getElementById(id);
     if (!el) return;
     setOpenToc(false);
-    if (lenis) lenis.scrollTo(el, { offset: -132 });
+    if (lenis) lenis.scrollTo(el, { offset: -160 });
     else
       window.scrollTo({
-        top: el.getBoundingClientRect().top + window.scrollY - 96,
+        top: el.getBoundingClientRect().top + window.scrollY - 124,
         behavior: "smooth",
       });
   };

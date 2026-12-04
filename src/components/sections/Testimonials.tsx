@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, Play, Quote } from "lucide-react";
+import { Play, Quote } from "lucide-react";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { VideoPlayer, type Video } from "@/components/site/VideoPlayer";
 
@@ -76,16 +75,6 @@ const VIDEOS = {
   orientation: short("hC4YxBgeQ0E", "Orientation day on campus"),
   firstWeek: short("heOBtPAl24w", "First week of college survival guide"),
 };
-
-/** the call to action's backdrop: red fluted glass — deep maroon at the
- *  edges brightening to a hot red in the middle, cut into vertical ribs of
- *  uneven width */
-const FLUTED = [
-  "repeating-linear-gradient(90deg, rgba(0,0,0,0.24) 0 10px, rgba(255,30,60,0.14) 28px 34px, rgba(0,0,0,0.18) 52px)",
-  "repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 34px, rgba(255,40,70,0.16) 46px, rgba(0,0,0,0.16) 62px, rgba(0,0,0,0) 78px)",
-  "repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 90px, rgba(0,0,0,0.22) 110px, rgba(255,50,80,0.14) 130px, rgba(0,0,0,0) 152px)",
-  "linear-gradient(90deg, #1f0006 0%, #5c0014 16%, #b8001f 34%, #ff1f3d 50%, #b8001f 66%, #5c0014 84%, #1f0006 100%)",
-].join(", ");
 
 const TILE = "relative overflow-hidden rounded-[6px]";
 
@@ -292,60 +281,6 @@ export function Testimonials() {
       {playing && (
         <VideoPlayer video={playing} onClose={() => setPlaying(null)} />
       )}
-    </section>
-  );
-}
-
-/**
- * The call to action after the testimonials: a full-width band of red fluted
- * glass, as newtonschool.co closes its page: the line on the left, a white
- * Apply Now (with the hero CTA's sweeping glow) on the right; stacked on
- * phones. A light passes across the band now and then.
- */
-export function GetStarted() {
-  return (
-    <section id="get-started" className="bg-canvas py-8 lg:py-16">
-      <div
-        className="relative overflow-hidden py-12 lg:py-14"
-        style={{ background: FLUTED }}
-      >
-        <span
-          aria-hidden
-          className="light-pass pointer-events-none absolute inset-y-0 left-0 w-[16%] bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.22)_50%,rgba(255,255,255,0)_100%)]"
-        />
-        <div className="container-page relative flex flex-col items-center gap-7 text-center md:flex-row md:items-center md:justify-between md:text-left">
-          <div className="max-w-[560px]">
-            <h3 className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-[1.2] tracking-[-0.02em] text-white">
-              Get started on your journey towards your dream tech career
-            </h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-white/80">
-              Appear for uGNET scholarship test, interview, and admission in one
-              streamlined flow.
-            </p>
-          </div>
-          <Link
-            href="/apply"
-            className="group/cta relative inline-flex shrink-0 overflow-hidden rounded-[6px] p-[1.5px]"
-          >
-            <span
-              aria-hidden
-              style={{
-                backgroundImage: "conic-gradient(transparent 200deg, #0b0d12)",
-              }}
-              className="cta-glow absolute left-1/2 top-1/2 aspect-square w-[160%]"
-            />
-            <span className="relative z-[2] inline-flex items-center gap-2 whitespace-nowrap rounded-[5px] bg-white px-6 py-3.5 text-[15px] font-semibold text-[#0b0d12] transition-colors group-hover/cta:bg-white/90">
-              Apply Now
-              <ArrowRight
-                size={16}
-                strokeWidth={2.2}
-                aria-hidden
-                className="transition-transform duration-300 group-hover/cta:translate-x-1"
-              />
-            </span>
-          </Link>
-        </div>
-      </div>
     </section>
   );
 }

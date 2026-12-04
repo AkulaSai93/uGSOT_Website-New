@@ -35,10 +35,9 @@ type Scholarship = {
   title: string;
   /** one short line, shown on hover */
   line: string;
-  /** the card's photo (public/images/scholarships/photos, Figma AI) */
+  /** the card's photo (public/images/scholarships/photos: Figma AI, and
+   *  Ronnie Screwvala's own portrait on his card) */
   photo: string;
-  /** Ronnie Screwvala's portrait, shown as a round badge on his card */
-  badge?: string;
 };
 
 const SCHOLARSHIPS: Scholarship[] = [
@@ -52,21 +51,21 @@ const SCHOLARSHIPS: Scholarship[] = [
     key: "need",
     title: "Need-Based",
     line: "Financial support, so no deserving student is held back.",
-    photo: "need.jpg",
+    photo: "need-v3.jpg",
   },
   {
     key: "girls-in-tech",
     title: "Girls in Tech",
     line: "Helping young women build careers in technology.",
-    photo: "girls-in-tech-2.jpg",
+    photo: "girls-in-tech-3.jpg",
   },
   {
     key: "innovators",
     eyebrow: "Ronnie Screwvala Scholarship",
     title: "Budding Tech Innovators",
     line: "For students building creative tech for real problems.",
-    photo: "innovators.jpg",
-    badge: "/images/scholarships/v3/ronnie-badge.jpg",
+    // Ronnie Screwvala himself, the scholarship's namesake
+    photo: "ronnie.jpg",
   },
 ];
 
@@ -87,7 +86,7 @@ function ScholarshipCard({ s }: { s: Scholarship }) {
       >
         <Image
           src={`/images/scholarships/photos/${s.photo}`}
-          alt=""
+          alt={s.key === "innovators" ? "Ronnie Screwvala" : ""}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="-z-10 object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
@@ -101,17 +100,6 @@ function ScholarshipCard({ s }: { s: Scholarship }) {
           aria-hidden
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,13,0)_25%,rgba(10,10,13,0.6)_100%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
         />
-
-        {/* Ronnie's card: his portrait in the corner */}
-        {s.badge && (
-          <Image
-            src={s.badge}
-            alt="Ronnie Screwvala"
-            width={56}
-            height={56}
-            className="absolute right-4 top-4 size-14 rounded-full object-cover ring-2 ring-white"
-          />
-        )}
 
         <span className="absolute inset-x-0 bottom-0 p-5">
           {s.eyebrow && (

@@ -18,8 +18,9 @@ import Image from "next/image";
  * gap between its icon and wordmark.
  *
  * The row scrolls right-to-left forever: the track renders the list twice and
- * shifts by -50%, so the loop has no seam. It pauses on hover and holds still
- * under prefers-reduced-motion.
+ * shifts by -50%, so the loop has no seam. Under it, a second row of the
+ * mentors' companies (MENTOR_LOGOS) runs left-to-right. Both pause on hover
+ * and hold still under prefers-reduced-motion.
  */
 const LOGOS = [
   {
@@ -66,6 +67,27 @@ const LOGOS = [
   },
 ] as const;
 
+/** The mentors' companies (as on the mentor cards), for the second row,
+ *  running the other way. public/images/logos/mentors holds each mark
+ *  recoloured for a dark backdrop: its dark and grey parts painted white,
+ *  its brand colours kept; trimmed to the mark. `w`×`h` is the file's size;
+ *  `scale` evens out their visual weight (a wide wordmark sits smaller, a
+ *  square badge larger). */
+const MENTOR_LOGOS = [
+  { name: "Microsoft", file: "microsoft", w: 711, h: 153, scale: 0.85 },
+  { name: "LinkedIn", file: "linkedin", w: 593, h: 146, scale: 0.85 },
+  { name: "Walmart", file: "walmart", w: 662, h: 161, scale: 0.85 },
+  { name: "PayPal", file: "paypal", w: 608, h: 150, scale: 0.85 },
+  { name: "Oracle", file: "oracle", w: 979, h: 139, scale: 0.6 },
+  { name: "Salesforce", file: "salesforce", w: 249, h: 175, scale: 1.15 },
+  { name: "VMware", file: "vmware", w: 511, h: 80, scale: 0.7 },
+  { name: "Cisco", file: "cisco", w: 165, h: 87, scale: 0.95 },
+  { name: "Barclays", file: "barclays", w: 488, h: 84, scale: 0.7 },
+  { name: "Hotstar", file: "hotstar", w: 299, h: 100, scale: 0.95 },
+  { name: "PhysicsWallah", file: "pw", w: 99, h: 100, scale: 1.1 },
+  { name: "iNeuron", file: "ineuron", w: 354, h: 90, scale: 0.85 },
+] as const;
+
 /** "dark" = marks recoloured for a dark backdrop; "light" = original artwork. */
 type Tone = "dark" | "light";
 
@@ -106,6 +128,38 @@ function LogoRow({
   );
 }
 
+/** one set of the mentors' marks, each at its balanced height */
+function MentorRow({
+  duplicate = false,
+  height,
+}: {
+  duplicate?: boolean;
+  height: number;
+}) {
+  return (
+    <ul
+      className="flex shrink-0 items-center gap-x-8 pr-8"
+      aria-hidden={duplicate || undefined}
+    >
+      {MENTOR_LOGOS.map((logo) => {
+        const h = Math.round(height * logo.scale);
+        return (
+          <li key={logo.name}>
+            <Image
+              src={`/images/logos/mentors/${logo.file}.png`}
+              alt={duplicate ? "" : logo.name}
+              width={Math.round((logo.w / logo.h) * h)}
+              height={h}
+              style={{ height: h }}
+              className="w-auto max-w-none"
+            />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function CompanyLogos({
   className = "",
   tone = "dark",
@@ -131,11 +185,11 @@ export function CompanyLogos({
   return (
     <div className={`min-w-0 ${className}`}>
       <p
-        className={`font-medium ${tone === "light" ? "text-muted" : "text-white/75"} ${
+        className={`text-balance font-medium ${tone === "light" ? "text-muted" : "text-white/75"} ${
           compact ? "text-[13px]" : "text-[17px] lg:text-right"
         }`}
       >
-        Built by people who&rsquo;ve worked at
+        Built and endorsed by people previously associated with
       </p>
 
       <div
@@ -156,6 +210,24 @@ export function CompanyLogos({
               />
             )),
           )}
+        </div>
+      </div>
+
+      {/* the mentors' companies, a second row running the other way */}
+      <div
+        className={`marquee-mask mt-3 w-full ${trackWidth ?? (compact ? "lg:w-[400px]" : "lg:w-[480px]")}`}
+      >
+        <div
+          className="marquee-track"
+          style={{ animationDirection: "reverse", animationDuration: "40s" }}
+        >
+          {[0, 1].map((copy) => (
+            <MentorRow
+              key={copy}
+              duplicate={copy > 0}
+              height={Math.round((markHeight ?? (compact ? 22 : 34)) * 0.9)}
+            />
+          ))}
         </div>
       </div>
     </div>

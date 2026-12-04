@@ -312,11 +312,11 @@ export function Hero() {
       id="hero"
       aria-label="AI-First B.Tech in Computer Science"
       // transparent, on the page's near-black ground
-      className="relative h-[200svh] bg-transparent text-white motion-reduce:h-[calc(100svh-36px)]"
+      className="relative h-[200svh] bg-transparent text-white motion-reduce:h-[calc(100svh-var(--top-h))]"
     >
       <div
         ref={stage}
-        className="sticky top-[36px] isolate h-[calc(100svh-36px)] min-h-[640px] overflow-clip"
+        className="sticky top-[var(--top-h)] isolate h-[calc(100svh-var(--top-h))] min-h-[640px] overflow-clip"
       >
         {/* the particle scene, behind everything on the stage */}
         <div className="absolute inset-0 -z-10">
@@ -393,7 +393,8 @@ export function Hero() {
             <span className="hero-line-2 flex items-center gap-[0.18em] max-lg:justify-center">
               <span className="hero-line-2-text inline-block whitespace-nowrap">
                 <MaskWord attr="hero">The</MaskWord>{" "}
-                <MaskWord attr="hero">school</MaskWord>
+                <MaskWord attr="hero">school</MaskWord>{" "}
+                <MaskWord attr="hero">of</MaskWord>
               </span>
               {/* placeholder: the floating film is measured against it */}
               <span
@@ -403,7 +404,6 @@ export function Hero() {
               />
             </span>{" "}
             <span className="hero-line-3 block whitespace-nowrap text-accent">
-              <MaskWord attr="hero">of</MaskWord>{" "}
               <MaskWord attr="hero">tomorrow.</MaskWord>
             </span>
           </h1>
@@ -466,7 +466,9 @@ export function Hero() {
                 tone="dark"
                 compact
                 markHeight={30}
-                trackWidth="w-full lg:w-[560px]"
+                // as wide as the headline's first line ("The school of tech."
+                // is about 8.4× the headline's font size), so the logos end under it
+                trackWidth="w-full lg:w-[calc(min(6vw,9.5vh)*8.39)]"
                 repeat={2}
                 className="[&>p]:text-left max-lg:[&>p]:text-center max-lg:[&>div]:mx-auto [&>p]:text-white/65 [&_.marquee-track]:[animation-play-state:running]!"
               />

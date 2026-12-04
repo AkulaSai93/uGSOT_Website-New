@@ -62,8 +62,6 @@ const EPISODES: Episode[] = [
   ep("aJ16Pt0rGjA", "Rahul Arora"),
 ];
 
-const LOOP_SECONDS = 30;
-
 /** Figuring Out × upGrad School of Technology, in white */
 function Lockup() {
   return (
@@ -136,18 +134,6 @@ export function Spotlight() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // the ribbon of show logos loops right to left
-        gsap.fromTo(
-          "[data-sp-track]",
-          { xPercent: 0 },
-          {
-            xPercent: -50,
-            duration: LOOP_SECONDS,
-            ease: "none",
-            repeat: -1,
-            force3D: true,
-          },
-        );
         gsap.from("[data-sp-head] > *", {
           y: 28,
           autoAlpha: 0,
@@ -178,20 +164,9 @@ export function Spotlight() {
       id="spotlight"
       className="relative overflow-hidden bg-canvas py-8 lg:py-16"
     >
-      {/* the two shows in white on a full-width red ribbon, running right to left */}
-      <div aria-hidden className="overflow-hidden bg-accent py-3">
-        <div data-sp-track className="flex w-max will-change-transform">
-          {Array.from({ length: 16 }, (_, i) => (
-            <span key={i} className="pr-20">
-              <Lockup />
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="container-page">
         {/* ---------- heading */}
-        <div data-sp-head className="mx-auto mt-12 max-w-[44rem] text-center lg:mt-14">
+        <div data-sp-head className="mx-auto max-w-[44rem] text-center">
           <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] text-white">
             In the <span className="text-accent">Spotlight</span>
           </h2>

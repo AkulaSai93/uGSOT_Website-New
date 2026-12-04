@@ -25,7 +25,7 @@ function nameLines(name: string): [string, string] {
 }
 
 /** the university × upGrad School of Technology, for the ribbon, laid out
- *  as Spotlight's Figuring Out ribbon: the university's small round mark
+ *  as Figuring Out's lockup: the university's small round mark
  *  (its white seal) with its name in two lines beside it, a cross, and the
  *  white SOT logo, all in white and all the same height */
 function RibbonLockup({ campus }: { campus: Campus }) {
@@ -169,8 +169,7 @@ export function CampusAbout({ campus }: { campus: Campus }) {
       style={COLORS}
     >
       {/* the university × upGrad School of Technology, in white on a
-          slim, full-width red ribbon running right to left, edge to edge
-          (as Spotlight's Figuring Out ribbon) */}
+          slim, full-width red ribbon running right to left, edge to edge */}
       <div aria-hidden className="mb-10 overflow-hidden bg-accent py-3 lg:mb-14">
         <div
           className="marquee-track"

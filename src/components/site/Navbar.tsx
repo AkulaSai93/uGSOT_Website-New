@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { lenis } from "@/components/motion/SmoothScroll";
 import { ApplyButton } from "./ApplyButton";
+import { LatestTicker } from "./LatestTicker";
 import { Logo } from "./Logo";
 import { SOCIAL } from "./socials";
 import { PHONE, SOT_URL } from "@/components/site/contact";
@@ -36,9 +37,9 @@ const NAV_LINKS = [
   { label: "Admission", href: "/#admission" },
 ];
 
-/** the announcement strip above the bar, and its height */
+/** the announcement strip above the bar (its height is --strip-h; the
+ *  "Latest at uGSOT" ticker under it is --ticker-h) */
 const STRIP_TEXT = "Applications Open for 2027 Intake — Deadline 9th Jan";
-const STRIP_H = 36;
 
 type MenuLink = { label: string; href: string };
 
@@ -156,6 +157,11 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
 
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  // past the hero, the red strip slides away (globals.css: --strip-off)
+  useEffect(() => {
+    document.documentElement.classList.toggle("strip-off", solid);
+    return () => document.documentElement.classList.remove("strip-off");
+  }, [solid]);
   /** the page opens on a light sky hero (.theme-light): until the bar turns
    *  solid, it shows the dark logo there */
   const [lightHero, setLightHero] = useState(false);
@@ -208,7 +214,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
     // stuck dark over the hero.
     const check = () => {
       const hero = document.querySelector("main section");
-      setSolid(!!hero && hero.getBoundingClientRect().bottom <= 96);
+      setSolid(!!hero && hero.getBoundingClientRect().bottom <= 124); // the header's height (--nav-h)
     };
     check();
     window.addEventListener("scroll", check, { passive: true });
@@ -299,15 +305,18 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
   return (
     <header ref={root}>
       {/* ---------------------------------------------------------- strip */}
-      {/* pinned to the top for good, with a spacer holding its place in the page */}
-      <div aria-hidden style={{ height: STRIP_H }} />
+      {/* the strip and the ticker under it, pinned to the top, with a spacer
+          holding their place in the page; once the hero has scrolled away
+          the strip slides up out of view and the ticker and bar follow
+          (html.strip-off, below) */}
+      <div aria-hidden className="h-[var(--top-h)]" />
       <Link
         href="/admission"
-        style={{ height: STRIP_H }}
-        className="fixed inset-x-0 top-0 z-30 flex items-center justify-center bg-topbar px-4 text-center text-[12px] font-medium text-white transition-colors hover:bg-accent-hover sm:text-[14px]"
+        className="fixed inset-x-0 top-0 z-30 flex h-[var(--strip-h)] translate-y-[calc(-1*var(--strip-off))] items-center justify-center bg-topbar px-4 text-center text-[11.5px] font-medium text-white transition-[background-color,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover sm:text-[13px]"
       >
         <span className="truncate">{STRIP_TEXT}</span>
       </Link>
+      <LatestTicker />
 
       {/* ---------------------------------------- phones: Apply Now at the foot */}
       {/* the bar's own Apply Now is hidden on phones, so it sits pinned to
@@ -329,8 +338,7 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
 
       {/* ------------------------------------------------------------ bar */}
       <div
-        style={{ top: STRIP_H }}
-        className={`fixed inset-x-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,opacity] duration-500 ${
+        className={`fixed inset-x-0 top-[calc(var(--top-h)-var(--strip-off))] z-50 border-b transition-[top,background-color,border-color,backdrop-filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open ? "pointer-events-none opacity-0" : ""
         } ${
           !solid || open

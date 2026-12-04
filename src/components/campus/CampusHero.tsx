@@ -38,7 +38,8 @@ function twoLines(text: string): [string, string] {
  * headline, its three tracks (the text is sot.upgrad.com's), the home hero's
  * two calls exactly (Apply Now with its moving border, the frosted-glass
  * Download Brochure, both magnetic) and the UGC and AICTE approvals as one quiet line; on the right,
- * the university and "Built by people who've worked at" with the company
+ * the university and "Built and endorsed by people previously associated
+ * with" and the company
  * logos running. Stacked and centred below lg. Behind it, the campus's
  * film when it has one (heroVideo: a short silent loop served from this
  * site, so it plays at once), otherwise the campus photo; under a dark
@@ -98,8 +99,8 @@ export function CampusHero({ campus }: { campus: Campus }) {
       className="relative bg-canvas"
     >
       {/* the first screen, edge to edge (on phones, the screen under the
-          36px announcement strip, so the logos end above the fold) */}
-      <div className="relative isolate flex min-h-[calc(100svh-36px)] flex-col justify-end overflow-hidden lg:min-h-[100svh] bg-[#0b0b0c] pb-8 pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
+          announcement strip and ticker, so the logos end above the fold) */}
+      <div className="relative isolate flex min-h-[calc(100svh-var(--top-h))] flex-col justify-end overflow-hidden lg:min-h-[100svh] bg-[#0b0b0c] pb-8 pt-[132px] lg:pb-[calc(var(--half,52px)+56px)]">
         {/* behind everything, the film or the campus photo, covering the
             hero from its top edge, behind the see-through nav bar */}
         <div

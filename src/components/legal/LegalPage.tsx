@@ -101,7 +101,7 @@ export function LegalPage({ doc: key }: { doc: LegalKey }) {
         <div className="container-page grid max-w-[1200px] gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
           {/* desktop: the contents, in view while the text scrolls */}
           <aside className="hidden lg:block">
-            <div className="sticky top-[136px]">
+            <div className="sticky top-[calc(var(--nav-h)+40px)]">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                 Contents
               </p>

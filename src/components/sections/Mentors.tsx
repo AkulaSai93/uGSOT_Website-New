@@ -5,8 +5,8 @@ import { Reveal } from "@/components/motion/Reveal";
 
 /**
  * Mentors: the moving wall from the 3D prologue (components/mentors), under
- * the faculty section's own heading ("Taught by World's Top Tech and Academic
- * Minds") instead of the prologue's big one. Two rows of tall portrait cards drift in opposite
+ * the faculty section's own heading ("Taught by experienced practitioners
+ * from") instead of the prologue's big one. Two rows of tall portrait cards drift in opposite
  * directions (pausing on hover), with the person's company logos at the top
  * and their name and designation at the foot. Names, roles and portraits are
  * the faculty from sot.upgrad.com.
@@ -338,11 +338,10 @@ export function Mentors() {
           <div className="max-w-[820px]">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.25] tracking-[-0.02em] text-[color:var(--mt-soft)]">
               Taught by{" "}
-              <span className="font-semibold text-[color:var(--mt-fg)]">
-                World&rsquo;s Top Tech
+              <span className="font-semibold text-accent">
+                experienced practitioners
               </span>{" "}
-              and{" "}
-              <span className="font-semibold text-accent">Academic Minds</span>
+              from
             </h2>
             <p className="mt-3 text-[15px] leading-[1.6] text-[color:var(--mt-muted)] sm:text-[16px]">
               Industry experts and innovators who turn real-world experience

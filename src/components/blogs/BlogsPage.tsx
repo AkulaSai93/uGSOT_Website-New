@@ -112,7 +112,7 @@ export function BlogsPage() {
     const chips =
       posts.current?.querySelector<HTMLElement>("[data-chips]")?.offsetHeight ??
       60;
-    const offset = -(96 + chips + 24);
+    const offset = -(124 + chips + 24); // the header (--nav-h on desktop), the chips, a gap
     if (lenis) lenis.scrollTo(el, { offset });
     else
       window.scrollTo({

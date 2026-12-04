@@ -29,7 +29,7 @@ export function Logo({
         width={467}
         height={144}
         priority
-        className="h-[28px] w-auto lg:h-[32px]"
+        className="h-[34px] w-auto lg:h-[40px]"
       />
     </Link>
   );

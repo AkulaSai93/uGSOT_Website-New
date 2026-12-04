@@ -87,7 +87,7 @@ export function FaqCentre() {
           itself, huge, in plain type fading from white to grey */}
       <section
         aria-labelledby="faq-title"
-        className="relative isolate flex flex-col overflow-hidden bg-canvas pb-8 pt-[112px] lg:min-h-[max(calc(100svh-36px),640px)] lg:justify-end lg:pb-8"
+        className="relative isolate flex flex-col overflow-hidden bg-canvas pb-8 pt-[112px] lg:min-h-[max(calc(100svh-var(--top-h)),640px)] lg:justify-end lg:pb-8"
       >
         {/* the question mark, and a soft glow behind it */}
         <div

@@ -8,12 +8,13 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Each card's photo: generated in Figma for this section (bright,
- *  natural event photography), in public/images/specializations/v11.
- *  `tall` cards are the portrait pictures at either end of the grid. */
+/** Each card's picture: the SOT Website Figma file's specialisation art
+ *  (a glowing centrepiece and icon tiles on a dark coloured stage), in
+ *  public/images/specializations/v14. `tall` cards are the portrait ones at
+ *  either end of the grid, with portrait versions of their art (-tall). */
 type Item = {
+  /** the specialisation, shown as the card's heading */
   tag: string;
-  title: string;
   body: string;
   img: string;
   tall?: boolean;
@@ -21,44 +22,38 @@ type Item = {
 const ITEMS: Item[] = [
   {
     tag: "AI & Machine Learning",
-    title: "Models are the new runtime.",
     body: "From classical ML to transformers and deep learning, taught the way production teams use them.",
-    img: "aiml",
+    img: "aiml-tall",
     tall: true,
   },
   {
     tag: "Quantum Computing",
-    title: "Learn the next platform early.",
     body: "Quantum programming from year three, for students who want to be ready before the industry is.",
     img: "quantum",
   },
   {
     tag: "Cloud",
-    title: "Where everything runs.",
     body: "Architecture, deployment and scale, from your first cloud fundamentals course to designing systems in year four.",
-    img: "cloud",
+    img: "cloud-tall",
     tall: true,
   },
   {
     tag: "Full Stack Development",
-    title: "Ship the whole thing.",
     body: "The frontend, the backend and everything that connects them, built project by project.",
     img: "webdev",
   },
   {
     tag: "Cybersecurity",
-    title: "Defend what others build.",
     body: "Security grounded in how systems actually break.",
     img: "cybersecurity",
   },
   {
     tag: "Blockchain",
-    title: "Systems without a centre.",
     body: "Distributed ledgers, smart contracts and the engineering that holds them together.",
     img: "blockchain",
   },
 ];
-const src = (img: string) => `/images/specializations/v11/${img}.jpg`;
+const src = (img: string) => `/images/specializations/v14/${img}.jpg`;
 
 /**
  * Specializations — a photo bento grid (after the Polaris "events" grid).
@@ -67,7 +62,7 @@ const src = (img: string) => `/images/specializations/v11/${img}.jpg`;
  * cards: a tall card at each end (AI & ML, Cloud) with a 2×2 grid between
  * them on desktop, two columns on tablets, one on phones. Each photo fills
  * its card (4px corners) under one even dark wash (after Polaris), with
- * the field in bright red capitals, the title large and a line of copy. Hovering a card
+ * the specialisation's name large and a line of copy. Hovering a card
  * slowly zooms its photo.
  *
  * Opaque: the shared particle scene behind the story (driven by the hero)
@@ -166,9 +161,13 @@ export function StorySpecializations() {
                     : "(min-width: 1024px) 24vw, (min-width: 640px) 50vw, 100vw"
                 }
                 className={`-z-10 object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] ${
-                  // the tall photos are portrait: in the landscape cards
-                  // below desktop, keep the faces in frame
-                  it.tall ? "object-[50%_20%] lg:object-center" : ""
+                  // the portrait art in the wide cards below desktop: keep
+                  // its subject (the brain, the cloud) above the copy
+                  it.img === "aiml-tall"
+                    ? "object-[50%_52%] lg:object-center"
+                    : it.img === "cloud-tall"
+                      ? "object-[50%_32%] lg:object-center"
+                      : ""
                 }`}
               />
               {/* one even wash over the whole photo, deepest at the foot (the
@@ -187,17 +186,11 @@ export function StorySpecializations() {
 
               {/* the copy, at the foot */}
               <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(11,11,12,0)_0%,rgba(11,11,12,0.75)_35%,rgba(11,11,12,0.92)_100%)] p-5 pt-12 lg:p-7 lg:pt-14">
-                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#ff5a6e] lg:text-[12px]">
-                  {it.tag}
-                </p>
+                {/* the specialisation's name as the card's heading */}
                 <h3
-                  className={`mt-2 font-medium leading-[0.98] tracking-[-0.04em] text-[#fffaeb] ${
-                    it.tall
-                      ? "text-[clamp(1.3rem,1.8vw,1.6rem)] lg:text-[clamp(1.5rem,1.9vw,1.85rem)]"
-                      : "text-[clamp(1.2rem,1.4vw,1.4rem)]"
-                  }`}
+                  className="text-[clamp(1.25rem,1.6vw,1.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-[#fffaeb]"
                 >
-                  {it.title}
+                  {it.tag}
                 </h3>
                 <p className="mt-2 max-w-[24rem] text-[13px] leading-[1.45] text-white/80 lg:text-[13.5px]">
                   {it.body}

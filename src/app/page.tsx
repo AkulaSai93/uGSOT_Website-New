@@ -15,7 +15,7 @@ import { Scholarships } from "@/components/sections/Scholarships";
 import { Spotlight } from "@/components/sections/Spotlight";
 import { News } from "@/components/sections/News";
 import { BrochureBook } from "@/components/sections/BrochureBook";
-import { GetStarted, Testimonials } from "@/components/sections/Testimonials";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Faqs } from "@/components/sections/Faqs";
 
 export default function Home() {
@@ -43,7 +43,6 @@ export default function Home() {
         <News />
         <BrochureBook />
         <Testimonials />
-        <GetStarted />
         <Faqs />
       </main>
       <Footer />

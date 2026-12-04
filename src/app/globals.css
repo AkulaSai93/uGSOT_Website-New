@@ -6,9 +6,18 @@
 :root {
   color-scheme: dark;
 
-  /* the fixed header's height: the announcement strip (36px) + the bar
-     (52px on phones and tablets, 60px from lg); sticky elements sit under it */
-  --nav-h: 88px;
+  /* the fixed header: the red announcement strip, the "Latest at uGSOT"
+     ticker under it (together --top-h), then the bar (52px on phones and
+     tablets, 60px from lg); --nav-h is the whole height, and sticky
+     elements sit under it */
+  --strip-h: 28px; /* the red announcement strip */
+  --ticker-h: 36px; /* the "Latest at uGSOT" ticker under it */
+  --top-h: calc(var(--strip-h) + var(--ticker-h));
+  /* once the hero has scrolled away the strip slides up out of view
+     (html.strip-off, set by the Navbar) and the ticker and bar move up
+     into its place: --strip-off is how far */
+  --strip-off: 0px;
+  --nav-h: calc(var(--top-h) - var(--strip-off) + 52px);
 
   /* Surfaces: the scroll story's near-black ground, cards a step up from it */
   --canvas: #0b0b0c;
@@ -30,9 +39,9 @@
   --line: rgb(255 255 255 / 0.12);
   --line-strong: rgb(255 255 255 / 0.12);
 
-  /* Chrome above the fold: the announcement strip (36px) + the bar (60px),
-     plus 32px of breathing room */
-  --header-h: 128px;
+  /* Chrome above the fold: the strip and ticker + the bar (60px), plus
+     32px of breathing room */
+  --header-h: calc(var(--top-h) + 92px);
 
   /* Elevation */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -42,8 +51,11 @@
 
 @media (min-width: 1024px) {
   :root {
-    --nav-h: 96px;
+    --nav-h: calc(var(--top-h) - var(--strip-off) + 60px);
   }
+}
+:root.strip-off {
+  --strip-off: var(--strip-h); /* the strip's whole height */
 }
 
 @theme inline {
@@ -210,23 +222,6 @@ html {
   animation: border-spin 4s linear infinite;
 }
 
-/* A light passing across the closing CTA band (see Testimonials): it sweeps
-   from left to right, then rests a moment before the next pass. */
-@keyframes light-pass {
-  0% {
-    transform: translateX(-120%);
-  }
-  55% {
-    transform: translateX(650%);
-  }
-  100% {
-    transform: translateX(650%);
-  }
-}
-.light-pass {
-  animation: light-pass 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-}
-
 /* Hero reveal-on-load. Only hidden once the inline script in layout.tsx has
    flagged JS, so no-JS visitors always see the content. If the bundle never
    runs, the failsafe brings everything back after 3s. */
@@ -254,10 +249,6 @@ html {
   }
   .cta-glow {
     animation: none;
-  }
-  .light-pass {
-    animation: none;
-    opacity: 0;
   }
   .marquee-track {
     animation: none;

@@ -370,7 +370,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-[1240px] gap-6 px-4 pb-24 pt-6 lg:pb-16 sm:px-6 lg:grid-cols-[288px_minmax(0,1fr)] lg:gap-8 lg:pt-8">
           {/* desktop: the rail */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24 grid gap-3">
+            <div className="sticky top-[calc(var(--nav-h)+8px)] grid gap-3">
               <StepsPanel app={app} states={states} done={done} />
             </div>
           </aside>

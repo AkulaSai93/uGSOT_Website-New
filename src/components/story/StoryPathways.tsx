@@ -63,7 +63,7 @@ function PartnerStrip() {
       {PARTNERS.map((l) => (
         <li
           key={l.name}
-          className="mr-5 flex h-[22px] shrink-0 items-center sm:mr-6 sm:h-[26px]"
+          className="mr-7 flex h-[30px] shrink-0 items-center sm:mr-9 sm:h-[36px]"
         >
           <LogoMark logo={l} onDark />
         </li>
@@ -71,51 +71,12 @@ function PartnerStrip() {
     </ul>
   );
   return (
-    <div className="marquee-mask mt-2 w-full overflow-hidden [--logo-h:14px] sm:mt-3 sm:[--logo-h:17px]">
+    <div className="marquee-mask mt-3 w-full overflow-hidden [--logo-h:20px] sm:mt-4 sm:[--logo-h:26px]">
       <div className="marquee-track">
         {row(false)}
         {row(true)}
       </div>
     </div>
-  );
-}
-
-/** placements: a red ring drawing most of the way round, then a dot
- *  circling it */
-function Ring({ on }: { on: boolean }) {
-  return (
-    <span className="relative mt-2 block size-8 sm:mt-3 sm:size-10" aria-hidden>
-      <svg viewBox="0 0 40 40" className="size-full -rotate-90">
-        <circle
-          cx="20"
-          cy="20"
-          r="16"
-          fill="none"
-          stroke="rgba(255,255,255,0.12)"
-          strokeWidth="4"
-        />
-        <circle
-          cx="20"
-          cy="20"
-          r="16"
-          fill="none"
-          stroke="#e4002b"
-          strokeWidth="4"
-          strokeLinecap="round"
-          pathLength={1}
-          strokeDasharray="1"
-          style={{
-            strokeDashoffset: on ? 0.22 : 1,
-            transition: `stroke-dashoffset 1.4s ${EASE}`,
-          }}
-        />
-      </svg>
-      <span
-        className={`absolute inset-0 transition-opacity delay-[1200ms] duration-300 motion-safe:animate-[spin_3.5s_linear_infinite] ${on ? "opacity-100" : "opacity-0"}`}
-      >
-        <span className="absolute left-1/2 top-0 size-1.5 -translate-x-1/2 rounded-full border-2 border-[#141416] bg-white sm:size-2" />
-      </span>
-    </span>
   );
 }
 
@@ -353,16 +314,16 @@ function StatCard({ s }: { s: Stat }) {
 const PATHS: {
   id: string;
   image: string;
+  /** the pathway's name, on its photo: the card's heading */
   badge: string;
-  title: [string, string];
   body: string;
-  stats: [Stat, Stat];
+  /** one stat (shown full width) or two */
+  stats: Stat[];
 }[] = [
   {
     id: "jobs",
     image: "/pathways/career.jpg",
-    badge: "High Paying Jobs",
-    title: ["Industry", ""],
+    badge: "Industry",
     body: "Get industry-ready with hands-on coding, hackathons and strong placement support.",
     stats: [
       {
@@ -371,14 +332,12 @@ const PATHS: {
         count: true,
         visual: PartnerStrip,
       },
-      { label: "Placements", value: "110K+", count: true, visual: Ring },
     ],
   },
   {
     id: "startup",
     image: "/pathways/startup.jpg",
-    badge: "Startup Support",
-    title: ["Founder", ""],
+    badge: "Founder",
     body: "Validate an idea, build a team and get incubation and seed funding for your startup while you’re still a student.",
     stats: [
       { label: "From day one", value: "Mentorship", visual: Chat },
@@ -389,7 +348,6 @@ const PATHS: {
     id: "research",
     image: "/pathways/research.jpg",
     badge: "Research & Higher Studies",
-    title: ["Research", ""],
     body: "Build research skills and go on to higher studies with depth in AI, quantum or systems.",
     stats: [
       {
@@ -410,10 +368,11 @@ const PATHS: {
  * The heading (one line) pins under the navbar; the three cards are sticky
  * just below it, so as you scroll each one slides up over the one before.
  * Each card: rounded 8px with a hairline border, no shadow; the pathway's photo with its
- * name on it (rounded 6px); the title (second line in red), a line of copy,
- * two stat cards (small label, bold value — numbers count up — and a little
- * visual: running partner logos, a ring, a chat, a rising line, a globe,
- * progress lines) and the brochure button. Phones: the same stack, centred.
+ * name on it as the card's heading (rounded 6px); a line of copy, set
+ * large; its stat cards, one full width or two side by side (small label,
+ * bold value — numbers count up — and a little visual: running partner
+ * logos, a chat, a rising line, a globe, progress lines) and the brochure
+ * button. Phones: the same stack, centred.
  */
 export function StoryPathways() {
   const root = useRef<HTMLElement>(null);
@@ -514,24 +473,22 @@ export function StoryPathways() {
                     aria-hidden
                     className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.35)_40%,rgba(0,0,0,0.05)_100%)]"
                   />
-                  <p className="absolute inset-x-5 bottom-5 text-center text-[clamp(1.75rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:inset-x-10 sm:bottom-8">
+                  <h3 className="absolute inset-x-5 bottom-5 text-center text-[clamp(1.75rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:inset-x-10 sm:bottom-8">
                     {p.badge}
-                  </p>
+                  </h3>
                 </div>
 
                 {/* the copy: centred on phones, left on desktop */}
                 <div className="flex flex-col items-center justify-center px-2 pb-2 text-center sm:px-3 sm:pb-3 lg:items-start lg:px-0 lg:pb-0 lg:pr-4 lg:text-left">
-                  <h3 className="text-[20px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[22px] sm:leading-[1.2] lg:text-[clamp(1.5rem,2.3vw,2rem)]">
-                    {p.title[0]}
-                    {p.title[1] && (
-                      <span className="block text-accent">{p.title[1]}</span>
-                    )}
-                  </h3>
-                  <p className="mt-1.5 max-w-[460px] text-[13.5px] leading-[1.45] text-white/65 sm:mt-2 sm:text-[14px] sm:leading-[1.5] lg:mt-3 lg:text-[15px] lg:leading-[1.6]">
+                  <p className="max-w-[520px] text-[16px] leading-[1.5] text-white/80 sm:text-[18px] lg:text-[clamp(1.25rem,1.7vw,1.5rem)] lg:leading-[1.45]">
                     {p.body}
                   </p>
 
-                  <div className="mt-3 grid w-full grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3 lg:mt-6">
+                  <div
+                    className={`mt-3 grid w-full gap-2.5 sm:mt-4 sm:gap-3 lg:mt-6 ${
+                      p.stats.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                    }`}
+                  >
                     {p.stats.map((s) => (
                       <StatCard key={s.label} s={s} />
                     ))}

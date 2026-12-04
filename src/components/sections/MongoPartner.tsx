@@ -73,7 +73,7 @@ export function MongoPartner() {
         {/* the two partners, as tiles, a cross between */}
         <div
           data-reveal-item
-          className="mt-10 flex items-center justify-center gap-3 sm:gap-8 lg:mt-8 lg:gap-10"
+          className="mt-10 flex items-center justify-center gap-2 sm:gap-8 lg:mt-8 lg:gap-10"
         >
           <Partner>
             <Image
@@ -81,14 +81,14 @@ export function MongoPartner() {
               alt="upGrad School of Technology"
               width={467}
               height={144}
-              className="h-[38px] w-auto sm:h-[60px]"
+              className="h-[44px] w-auto sm:h-[60px]"
             />
           </Partner>
           <X
             aria-hidden
             size={28}
             strokeWidth={2.5}
-            className="shrink-0 self-center text-white"
+            className="size-5 shrink-0 self-center text-white sm:size-7"
           />
           <Partner>
             <Image
@@ -98,7 +98,7 @@ export function MongoPartner() {
               height={300}
               // an SVG: served as is (the image optimiser skips SVGs)
               unoptimized
-              className="h-[32px] w-auto sm:h-[52px]"
+              className="h-[37px] w-auto sm:h-[52px]"
             />
           </Partner>
         </div>

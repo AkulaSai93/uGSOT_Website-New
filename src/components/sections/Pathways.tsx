@@ -322,7 +322,7 @@ const PATHS: {
 }[] = [
   {
     id: "jobs",
-    image: "/pathways/career.jpg",
+    image: "/images/pathways/career.jpg",
     badge: "Industry",
     body: "Get industry-ready with hands-on coding, hackathons and strong placement support.",
     stats: [
@@ -336,7 +336,7 @@ const PATHS: {
   },
   {
     id: "startup",
-    image: "/pathways/startup.jpg",
+    image: "/images/pathways/startup.jpg",
     badge: "Founder",
     body: "Validate an idea, build a team and get incubation and seed funding for your startup while you’re still a student.",
     stats: [
@@ -346,7 +346,7 @@ const PATHS: {
   },
   {
     id: "research",
-    image: "/pathways/research.jpg",
+    image: "/images/pathways/research.jpg",
     badge: "Research & Higher Studies",
     body: "Build research skills and go on to higher studies with depth in AI, quantum or systems.",
     stats: [
@@ -374,7 +374,7 @@ const PATHS: {
  * logos, a chat, a rising line, a globe, progress lines) and the brochure
  * button. Phones: the same stack, centred.
  */
-export function StoryPathways() {
+export function Pathways() {
   const root = useRef<HTMLElement>(null);
   const head = useRef<HTMLDivElement>(null);
 

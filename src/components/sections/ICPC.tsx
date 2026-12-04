@@ -142,7 +142,7 @@ const SLIDES: Slide[] = [
   },
 ];
 
-export function StoryICPC() {
+export function ICPC() {
   const root = useRef<HTMLElement>(null);
   const build = useRef(0);
   const [slide, setSlide] = useState(0);

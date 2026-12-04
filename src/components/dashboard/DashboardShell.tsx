@@ -404,6 +404,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             role="dialog"
             aria-modal="true"
             aria-label="Application steps"
+            data-lenis-prevent
             className={`absolute inset-y-0 left-0 grid w-[min(340px,86vw)] auto-rows-max content-start gap-3 overflow-y-auto overscroll-contain bg-surface p-4 shadow-[var(--shadow-lg)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               stepsOpen ? "translate-x-0" : "-translate-x-full"
             }`}

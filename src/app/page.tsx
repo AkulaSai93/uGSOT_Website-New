@@ -3,11 +3,11 @@ import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { AlumniCompanies } from "@/components/sections/AlumniCompanies";
 import { MongoPartner } from "@/components/sections/MongoPartner";
-import { StorySpecializations } from "@/components/story/StorySpecializations";
+import { Specializations } from "@/components/sections/Specializations";
 import { Mentors } from "@/components/sections/Mentors";
-import { StoryPathways } from "@/components/story/StoryPathways";
+import { Pathways } from "@/components/sections/Pathways";
 import { Curriculum } from "@/components/sections/Curriculum";
-import { StoryICPC } from "@/components/story/StoryICPC";
+import { ICPC } from "@/components/sections/ICPC";
 import { Legacy } from "@/components/sections/Legacy";
 import { Campuses } from "@/components/sections/Campuses";
 import { Admission } from "@/components/sections/Admission";
@@ -30,11 +30,11 @@ export default function Home() {
           <Hero />
           <AlumniCompanies />
           <MongoPartner />
-          <StorySpecializations />
+          <Specializations />
           <Mentors />
-          <StoryPathways />
+          <Pathways />
           <Curriculum />
-          <StoryICPC />
+          <ICPC />
           <Legacy />
           <Campuses />
           <Admission />

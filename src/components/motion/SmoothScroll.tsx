@@ -38,13 +38,12 @@ export function SmoothScroll() {
       // laggy)
       lerp: 0.1,
       wheelMultiplier: 1,
-      // phones glide too: the finger's swipe is eased by Lenis as well (not
-      // the browser's own scroll), with a short, soft inertia once it lifts
-      syncTouch: true,
-      syncTouchLerp: 0.1,
-      touchInertiaMultiplier: 22,
-      touchMultiplier: 1,
-      anchors: { offset: -116 },
+      // touch screens keep the browser's own scrolling: its momentum is the
+      // smoothest there is on a phone (easing the finger as well felt heavy
+      // on iOS); ScrollTrigger still follows it through Lenis's scroll event
+      syncTouch: false,
+      // links to a #section land just under the fixed header
+      anchors: { offset: -128 },
       autoRaf: false,
     });
     instance.on("scroll", ScrollTrigger.update);

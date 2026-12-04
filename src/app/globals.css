@@ -37,15 +37,9 @@
 
   /* Lines */
   --line: rgb(255 255 255 / 0.12);
-  --line-strong: rgb(255 255 255 / 0.12);
-
-  /* Chrome above the fold: the strip and ticker + the bar (60px), plus
-     32px of breathing room */
-  --header-h: calc(var(--top-h) + 92px);
 
   /* Elevation */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.7);
 }
 
@@ -73,7 +67,6 @@
   --color-accent-soft: var(--accent-soft);
 
   --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
 
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-jakarta);
@@ -94,7 +87,6 @@
   --ink-body: #3d4452;
   --ink-muted: #6b7280;
   --line: #ebebeb;
-  --line-strong: #ebebeb;
   --accent-soft: #fff1f3;
   color-scheme: light;
 }
@@ -126,6 +118,22 @@
     background: var(--accent);
     color: #fff;
   }
+}
+
+/* Lenis's own rules (from lenis/dist/lenis.css, less its iframe rule, which
+   would block clicks in the video players), unlayered like the typeface
+   below: the page keeps its natural height, stopping Lenis (an open menu or
+   player) freezes the page, and panels that scroll on their own
+   (data-lenis-prevent) keep their overscroll to themselves */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 /* Typeface is set unlayered on purpose: rules inside `@layer base` do not
@@ -259,7 +267,7 @@ html {
 }
 
 /* ICPC / IAIB slides: the current slide's bar fills over its play time,
-   then the next slide comes in (StoryICPC listens for the end). */
+   then the next slide comes in (ICPC listens for the end). */
 @keyframes icpc-play {
   from {
     width: 0%;

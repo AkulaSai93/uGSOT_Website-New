@@ -45,9 +45,9 @@ type Photo = string;
 /** the card photos: only the photos the home page's own cards use (pathways,
  *  campuses, specialisations, legacy, ICPC), no testimonial photos */
 const PHOTOS: Photo[] = [
-  "/pathways/career.jpg",
-  "/pathways/research.jpg",
-  "/pathways/startup.jpg",
+  "/images/pathways/career.jpg",
+  "/images/pathways/research.jpg",
+  "/images/pathways/startup.jpg",
   "/images/campuses/photos/adypu.webp",
   "/images/campuses/photos/ssahe.webp",
   "/images/specializations/v11/aiml.jpg",

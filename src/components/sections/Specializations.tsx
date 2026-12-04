@@ -68,7 +68,7 @@ const src = (img: string) => `/images/specializations/v14/${img}.jpg`;
  * Opaque: the shared particle scene behind the story (driven by the hero)
  * doesn't show here.
  */
-export function StorySpecializations() {
+export function Specializations() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

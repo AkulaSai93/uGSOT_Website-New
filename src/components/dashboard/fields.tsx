@@ -173,6 +173,7 @@ function OptionList({
       ref={list}
       id={id}
       role="listbox"
+      data-lenis-prevent
       className="max-h-60 overflow-y-auto overscroll-contain p-1"
     >
       {options.map((o, i) => (

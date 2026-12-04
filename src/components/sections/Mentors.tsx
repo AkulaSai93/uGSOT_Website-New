@@ -104,59 +104,59 @@ const LOGOS = {
     h: 144,
   },
   linkedin: {
-    src: "/mentors/logos/linkedin.webp",
+    src: "/images/mentors/logos/linkedin.webp",
     alt: "LinkedIn",
     w: 614,
     h: 177,
   },
   walmart: {
-    src: "/mentors/logos/walmart.webp",
+    src: "/images/mentors/logos/walmart.webp",
     alt: "Walmart",
     w: 681,
     h: 177,
   },
-  paypal: { src: "/mentors/logos/paypal.webp", alt: "PayPal", w: 638, h: 177 },
-  oracle: { src: "/mentors/logos/oracle.webp", alt: "Oracle", w: 1033, h: 177 },
-  pw: { src: "/mentors/logos/pw.webp", alt: "PhysicsWallah", w: 100, h: 100 },
+  paypal: { src: "/images/mentors/logos/paypal.webp", alt: "PayPal", w: 638, h: 177 },
+  oracle: { src: "/images/mentors/logos/oracle.webp", alt: "Oracle", w: 1033, h: 177 },
+  pw: { src: "/images/mentors/logos/pw.webp", alt: "PhysicsWallah", w: 100, h: 100 },
   hotstar: {
-    src: "/mentors/logos/hotstar.webp",
+    src: "/images/mentors/logos/hotstar.webp",
     alt: "Hotstar",
     w: 300,
     h: 100,
   },
-  vmware: { src: "/mentors/logos/vmware.webp", alt: "VMware", w: 511, h: 100 },
+  vmware: { src: "/images/mentors/logos/vmware.webp", alt: "VMware", w: 511, h: 100 },
   salesforce: {
-    src: "/mentors/logos/salesforce.webp",
+    src: "/images/mentors/logos/salesforce.webp",
     alt: "Salesforce",
     w: 259,
     h: 177,
   },
   microsoft: {
-    src: "/mentors/logos/microsoft.webp",
+    src: "/images/mentors/logos/microsoft.webp",
     alt: "Microsoft",
     w: 734,
     h: 177,
   },
   barclays: {
-    src: "/mentors/logos/barclays.webp",
+    src: "/images/mentors/logos/barclays.webp",
     alt: "Barclays",
     w: 513,
     h: 100,
   },
   cisco: {
-    src: "/mentors/logos/cisco_dark.webp",
+    src: "/images/mentors/logos/cisco_dark.webp",
     alt: "Cisco",
     w: 176,
     h: 100,
   },
   ineuron: {
-    src: "/mentors/logos/ineuron.webp",
+    src: "/images/mentors/logos/ineuron.webp",
     alt: "iNeuron",
     w: 367,
     h: 100,
   },
   krmangalam: {
-    src: "/mentors/logos/kr-mangalam.png",
+    src: "/images/mentors/logos/kr-mangalam.png",
     alt: "K.R. Mangalam University",
     w: 128,
     h: 128,
@@ -301,7 +301,7 @@ function MentorCard({ p, hidden }: { p: Person; hidden: boolean }) {
         >
           {p.name}
         </span>
-        <span className="mt-1.5 line-clamp-2 text-center text-[10.5px] font-medium uppercase leading-snug tracking-[0.12em] text-white/65">
+        <span className="mt-1.5 line-clamp-2 text-center text-[12px] font-medium leading-snug text-white/70">
           {p.role}
         </span>
       </span>

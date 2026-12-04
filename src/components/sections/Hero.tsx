@@ -383,7 +383,7 @@ export function Hero() {
         {/* ---------------------------------------- the copy (as before) */}
         <div className="container-page relative z-10 flex h-full flex-col justify-start pb-[76px] pt-[clamp(72px,11svh,120px)] lg:justify-center lg:pb-8 lg:pt-[88px]">
           {/* the words are the heading's real text, one mask each */}
-          <h1 className="font-display text-[min(9.8vw,8.6vh)] font-medium leading-[1] tracking-[-0.04em] max-lg:text-center sm:text-[min(9vw,8.6vh)] lg:text-[min(6vw,9.5vh)] lg:leading-[0.98]">
+          <h1 className="font-display text-[min(9.7vw,8.5vh)] font-medium leading-[1] tracking-[-0.04em] max-lg:text-center sm:text-[min(8.3vw,7.9vh)] lg:text-[min(5.5vw,8.7vh)] lg:leading-[0.98]">
             <span className="hero-line-1 block">
               <MaskWord attr="hero">The</MaskWord>{" "}
               <MaskWord attr="hero">school</MaskWord>{" "}
@@ -468,7 +468,7 @@ export function Hero() {
                 markHeight={30}
                 // as wide as the headline's first line ("The school of tech."
                 // is about 8.4× the headline's font size), so the logos end under it
-                trackWidth="w-full lg:w-[calc(min(6vw,9.5vh)*8.39)]"
+                trackWidth="w-full lg:w-[calc(min(5.5vw,8.7vh)*8.39)]"
                 repeat={2}
                 className="[&>p]:text-left max-lg:[&>p]:text-center max-lg:[&>div]:mx-auto [&>p]:text-white/65 [&_.marquee-track]:[animation-play-state:running]!"
               />

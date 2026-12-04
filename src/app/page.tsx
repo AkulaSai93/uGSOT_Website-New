@@ -2,6 +2,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { AlumniCompanies } from "@/components/sections/AlumniCompanies";
+import { MongoPartner } from "@/components/sections/MongoPartner";
 import { StorySpecializations } from "@/components/story/StorySpecializations";
 import { Mentors } from "@/components/sections/Mentors";
 import { StoryPathways } from "@/components/story/StoryPathways";
@@ -28,6 +29,7 @@ export default function Home() {
         <div className="relative bg-[#0b0b0c] text-white">
           <Hero />
           <AlumniCompanies />
+          <MongoPartner />
           <StorySpecializations />
           <Mentors />
           <StoryPathways />

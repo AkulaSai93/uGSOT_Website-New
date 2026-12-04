@@ -136,7 +136,7 @@ export function StorySpecializations() {
         {/* ---------- the bento grid: tall | 2×2 | tall on desktop */}
         <ul
           data-rows
-          className="mt-[clamp(2.5rem,7vh,4.5rem)] grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[1.25fr_1fr_1fr_1.25fr] lg:grid-rows-[repeat(2,minmax(0,clamp(300px,38vh,380px)))]"
+          className="mt-7 grid lg:mt-12 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[1.25fr_1fr_1fr_1.25fr] lg:grid-rows-[repeat(2,minmax(0,clamp(300px,38vh,380px)))]"
         >
           {ITEMS.map((it, i) => (
             <li

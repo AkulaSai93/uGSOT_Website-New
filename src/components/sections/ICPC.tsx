@@ -372,7 +372,7 @@ const hex = (h: string): RGB => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 const CYCLE: RGB[][] = [
-  ["#e4002b", "#ff6b81"], // upGrad red first: the squares start red
+  ["#e7000b", "#e7000b"], // the CTA red first: the squares start red
   ["#7f87f2", "#8fe3e4"],
   ["#4fd6a0", "#b4f5c9"],
   ["#4fb8f7", "#8ff0ff"],

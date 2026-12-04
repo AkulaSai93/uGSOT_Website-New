@@ -126,7 +126,7 @@ function VideoTile({
       />
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:gap-3 sm:p-4 lg:p-5">
         <span className="min-w-0">
-          <span className="block text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#ff5a6e] sm:text-[11px]">
+          <span className="block text-[9.5px] font-semibold uppercase tracking-[0.12em] text-accent sm:text-[11px]">
             {label}
           </span>
           <span

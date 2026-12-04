@@ -123,15 +123,8 @@ export function Campuses() {
                       key={text}
                       className="flex items-center gap-3 text-[14px] leading-snug text-ink"
                     >
-                      {/* Scaler's lit icon tile: a diagonal light-deep-light
-                          sheen in the brand red with a white glyph */}
-                      <span
-                        className="grid size-8 shrink-0 place-items-center rounded-[4px] text-white"
-                        style={{
-                          backgroundImage:
-                            "linear-gradient(135deg, #ff8fa3 0%, var(--accent) 42%, var(--accent) 58%, #ffb3c0 100%)",
-                        }}
-                      >
+                      {/* the icon tile: the CTA red with a white glyph */}
+                      <span className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-accent text-white">
                         <Icon size={16} strokeWidth={2} aria-hidden />
                       </span>
                       {text}

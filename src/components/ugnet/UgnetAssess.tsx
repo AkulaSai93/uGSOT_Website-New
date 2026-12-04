@@ -163,11 +163,11 @@ export function UgnetAssess() {
 
               {/* its weight: a ring for its share of the marks, its figures
                   under it */}
-              <div className="flex flex-col items-center justify-center gap-5 rounded-[4px] bg-[linear-gradient(160deg,rgba(228,0,43,0.12)_0%,rgba(228,0,43,0.06)_100%)] p-5">
+              <div className="flex flex-col items-center justify-center gap-5 rounded-[4px] bg-[linear-gradient(160deg,rgba(231,0,11,0.12)_0%,rgba(231,0,11,0.06)_100%)] p-5">
                 <div
                   className="relative grid size-36 place-items-center rounded-full"
                   style={{
-                    background: `conic-gradient(var(--accent) ${(a.marks / TOTAL_MARKS) * 360}deg, rgba(228,0,43,0.12) 0deg)`,
+                    background: `conic-gradient(var(--accent) ${(a.marks / TOTAL_MARKS) * 360}deg, rgba(231,0,11,0.12) 0deg)`,
                   }}
                 >
                   <div className="grid size-[112px] place-items-center rounded-full bg-surface text-center">

@@ -2,9 +2,6 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 
-/** the site's red, for the accents (the logos keep their own colours) */
-const ACCENT = "#e4002b";
-
 /**
  * The MongoDB collaboration, after "Supported by upGrad's robust alumni
  * network", laid out as a partnership announcement: a full-width band on the page's near-black;
@@ -60,7 +57,7 @@ export function MongoPartner() {
           className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-white"
         >
           Academic Collaboration{" "}
-          <span style={{ color: ACCENT }}>with MongoDB</span>
+          <span className="text-accent">with MongoDB</span>
         </h2>
         <p
           data-reveal-item

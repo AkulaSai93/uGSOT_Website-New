@@ -35,9 +35,9 @@ export function invoiceHtml(app: Application): string {
   *{box-sizing:border-box}
   body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0b0d12;background:#fff}
   .page{max-width:720px;margin:40px auto;padding:0 24px}
-  header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e4002b;padding-bottom:16px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e7000b;padding-bottom:16px}
   h1{margin:0;font-size:22px;letter-spacing:-.01em}
-  .brand{color:#e4002b;font-weight:700;font-size:18px}
+  .brand{color:#e7000b;font-weight:700;font-size:18px}
   .muted{color:#6b7280}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
   h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280}
@@ -45,7 +45,7 @@ export function invoiceHtml(app: Application): string {
   td{padding:10px 0;border-bottom:1px solid #ebebeb}
   td:last-child{text-align:right;font-weight:600}
   tr.total td{border-bottom:0;border-top:2px solid #0b0d12;font-size:16px;font-weight:700}
-  tr.total td:last-child{color:#e4002b}
+  tr.total td:last-child{color:#e7000b}
   .note{margin-top:28px;padding:12px 14px;border:1px dashed #d4d4d4;border-radius:4px;font-size:12.5px}
   footer{margin-top:28px;font-size:12.5px}
   @media print{.page{margin:0 auto}button{display:none}}
@@ -72,7 +72,7 @@ export function invoiceHtml(app: Application): string {
 </table>
 <div class="note">Test mode: this invoice was generated before online payments went live, so no money was taken.</div>
 <footer class="muted">No refund will be given if the candidate is later found ineligible.</footer>
-<p style="margin-top:28px"><button onclick="window.print()" style="font:inherit;padding:10px 16px;border:0;border-radius:4px;background:#e4002b;color:#fff;cursor:pointer">Print or save as PDF</button></p>
+<p style="margin-top:28px"><button onclick="window.print()" style="font:inherit;padding:10px 16px;border:0;border-radius:4px;background:#e7000b;color:#fff;cursor:pointer">Print or save as PDF</button></p>
 </div></body></html>`;
   return html;
 }

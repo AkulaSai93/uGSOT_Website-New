@@ -122,7 +122,7 @@ const LIGHT = {
   "--ap-muted": "rgba(255,255,255,0.5)",
   "--ap-line": "rgba(255,255,255,0.12)",
   "--ap-chip": "#17181d",
-  "--ap-tick": "rgba(228,0,43,0.16)",
+  "--ap-tick": "rgba(231,0,11,0.16)",
   "--ap-num": "rgba(255,255,255,0.14)",
 };
 
@@ -324,7 +324,7 @@ export function AdmissionProcess() {
                 data-ribbon
                 d={d}
                 fill="none"
-                stroke="#e4002b"
+                stroke="#e7000b"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="[stroke-width:16px] lg:[stroke-width:26px]"

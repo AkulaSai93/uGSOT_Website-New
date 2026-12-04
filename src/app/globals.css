@@ -30,10 +30,10 @@
   --ink-muted: rgb(255 255 255 / 0.5);
 
   /* Brand */
-  --accent: #e4002b; /* upGrad red */
+  --accent: #e7000b; /* upGrad red: the brand's #E7000B */
   --topbar: var(--accent); /* announcement strip — brand red */
-  --accent-hover: #c40025;
-  --accent-soft: rgb(228 0 43 / 0.16); /* tinted background */
+  --accent-hover: #c70009;
+  --accent-soft: rgb(231 0 11 / 0.16); /* tinted background */
 
   /* Lines */
   --line: rgb(255 255 255 / 0.12);

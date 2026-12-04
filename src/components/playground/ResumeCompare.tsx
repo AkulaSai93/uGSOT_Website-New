@@ -545,7 +545,7 @@ export function ResumeCompare({ id = "before-after" }: { id?: string }) {
                       if (e.key === "ArrowRight")
                         setPos((p) => Math.min(100, p + 5));
                     }}
-                    className="pointer-events-auto absolute left-1/2 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-white shadow-[0_6px_18px_rgba(228,0,43,0.4)] outline-none ring-white focus-visible:ring-2"
+                    className="pointer-events-auto absolute left-1/2 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent text-white shadow-[0_6px_18px_rgba(231,0,11,0.4)] outline-none ring-white focus-visible:ring-2"
                   >
                     <span className="flex">
                       <ChevronLeft size={15} strokeWidth={2.6} aria-hidden />

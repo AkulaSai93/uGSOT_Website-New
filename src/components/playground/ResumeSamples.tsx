@@ -278,7 +278,7 @@ function Classic({ p }: { p: Person }) {
 
 function ModernH({ t }: { t: string }) {
   return (
-    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e4002b]">
+    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
       {t}
     </p>
   );
@@ -389,7 +389,7 @@ function Sidebar({ p }: { p: Person }) {
   return (
     <div className="grid h-full grid-cols-[34%_1fr] bg-white font-sans text-[12px] leading-[1.5] text-[#2b3140]">
       <div className="bg-[#f3f5f7] px-5 py-7">
-        <span className="grid size-14 place-items-center rounded-full bg-[#e4002b] text-[18px] font-semibold text-white">
+        <span className="grid size-14 place-items-center rounded-full bg-accent text-[18px] font-semibold text-white">
           {p.name
             .split(" ")
             .map((w) => w[0])
@@ -420,11 +420,11 @@ function Sidebar({ p }: { p: Person }) {
         <p className="mt-1 text-[11.5px]">B.Tech CSE, uGSOT, 2022 – 2026</p>
       </div>
       <div className="px-6 py-7">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e4002b]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
           Profile
         </p>
         <p className="mt-1">{p.summary}</p>
-        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e4002b]">
+        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
           Experience
         </p>
         {p.exp.map((e) => (
@@ -440,7 +440,7 @@ function Sidebar({ p }: { p: Person }) {
             </ul>
           </div>
         ))}
-        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e4002b]">
+        <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
           Projects
         </p>
         {p.projects.map((x) => (

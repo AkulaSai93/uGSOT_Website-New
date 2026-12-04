@@ -117,8 +117,8 @@ function Rise({ on }: { on: boolean }) {
     >
       <defs>
         <linearGradient id="pw-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e4002b" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#e4002b" stopOpacity="0" />
+          <stop offset="0%" stopColor="#e7000b" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#e7000b" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path
@@ -129,7 +129,7 @@ function Rise({ on }: { on: boolean }) {
       <path
         d={line}
         fill="none"
-        stroke="#e4002b"
+        stroke="#e7000b"
         strokeWidth="2.2"
         strokeLinecap="round"
         pathLength={1}
@@ -146,11 +146,11 @@ function Rise({ on }: { on: boolean }) {
           cx="118"
           cy="4"
           r="6"
-          fill="#e4002b"
+          fill="#e7000b"
           opacity="0.25"
           className="origin-[118px_4px] motion-safe:animate-ping"
         />
-        <circle cx="118" cy="4" r="3" fill="#e4002b" />
+        <circle cx="118" cy="4" r="3" fill="#e7000b" />
       </g>
     </svg>
   );
@@ -169,7 +169,7 @@ function Earth({ on }: { on: boolean }) {
           cx="20"
           cy="20"
           r="16"
-          fill="rgba(228,0,43,0.14)"
+          fill="rgba(231,0,11,0.14)"
           stroke="#ffffff"
           strokeWidth="1.4"
         />
@@ -221,13 +221,13 @@ function Earth({ on }: { on: boolean }) {
           [17, 28, "1.2s"],
         ].map(([cx, cy, begin]) => (
           <g key={String(begin)}>
-            <circle cx={cx} cy={cy} r="2.2" fill="#e4002b" />
+            <circle cx={cx} cy={cy} r="2.2" fill="#e7000b" />
             <circle
               cx={cx}
               cy={cy}
               r="2.2"
               fill="none"
-              stroke="#e4002b"
+              stroke="#e7000b"
               strokeWidth="1"
             >
               <animate

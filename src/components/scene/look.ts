@@ -18,7 +18,7 @@ export const PALETTE = {
   arc: "#9df3a6",
   violet: "#7d7bf0",
   dust: "#d9f2e0",
-  red: "#ff3b2e", // the prologue's signal red: sphere flecks, cursor warmth
+  red: "#e7000b", // the site's red (the CTA red): sphere flecks, cursor warmth
 };
 
 /** premultiplied "over": dots cover one another, so colour holds */

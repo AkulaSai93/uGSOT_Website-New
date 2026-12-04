@@ -202,7 +202,7 @@ export function ResumeHero({
               className="grid size-14 place-items-center rounded-full lg:size-[76px]"
               style={{
                 background:
-                  "conic-gradient(#e4002b 0 91%, rgba(11,13,18,0.08) 91% 100%)",
+                  "conic-gradient(#e7000b 0 91%, rgba(11,13,18,0.08) 91% 100%)",
               }}
             >
               <span className="grid size-11 place-items-center rounded-full bg-white text-[17px] font-semibold text-ink lg:size-[60px] lg:text-[22px]">

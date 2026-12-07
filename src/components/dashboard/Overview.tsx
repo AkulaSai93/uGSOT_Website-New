@@ -57,7 +57,7 @@ export function Overview() {
               rows={[
                 ["Full name", app.profile.name],
                 ["Contact number", `+91 ${app.profile.phone}`],
-                ["Application ID", applicationId(app.profile.phone)],
+                ["ID", applicationId(app.profile.phone)],
                 [
                   "Amount",
                   <span key="paid" className="text-[#4fd6a0]">
@@ -88,7 +88,7 @@ export function Overview() {
                 ["Date of birth", longDate(st.dob)],
                 ["Gender", st.gender],
                 ["Nationality", st.nationality],
-                ["Application ID", applicationId(app.profile.phone)],
+                ["ID", applicationId(app.profile.phone)],
               ]}
               footer={
                 <Link

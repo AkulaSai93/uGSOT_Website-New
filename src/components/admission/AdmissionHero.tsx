@@ -43,13 +43,11 @@ const ELIGIBILITY = [
 type Photo = string;
 
 /** the card photos: only the photos the home page's own cards use (pathways,
- *  campuses, specialisations, legacy, ICPC), no testimonial photos */
+ *  specialisations, legacy, ICPC), no testimonial or campus photos */
 const PHOTOS: Photo[] = [
   "/images/pathways/career.jpg",
   "/images/pathways/research.jpg",
   "/images/pathways/startup.jpg",
-  "/images/campuses/photos/adypu.webp",
-  "/images/campuses/photos/ssahe.webp",
   "/images/specializations/v11/aiml.jpg",
   "/images/specializations/v11/blockchain.jpg",
   "/images/specializations/v11/cloud.jpg",

@@ -9,8 +9,8 @@ import { firstName } from "./application";
 import { STEPS, stepStates } from "./steps";
 
 /**
- * The welcome banner at the top of every dashboard tab: students on
- * campus under a blue sky (Figma AI), the greeting, and the one thing to
+ * The welcome banner at the top of every dashboard tab: students at
+ * work (the home page's own photo, no campus shots), the greeting, and the one thing to
  * do next on the site's glowing button. The button scrolls to the step's
  * form when it is on this page (the overview, or that step's own tab) and
  * goes to that step's tab from anywhere else.
@@ -33,9 +33,9 @@ export function WelcomeBanner() {
       {/* the photo at the right at the banner's full height, its left
             edge fading into the matching sky behind the copy (on phones
             too, so the banner stays short) */}
-      <div className="absolute inset-y-0 right-0 aspect-[1600/686] [mask-image:linear-gradient(90deg,transparent_0%,#000_28%)]">
+      <div className="absolute inset-y-0 right-0 aspect-[16/9] [mask-image:linear-gradient(90deg,transparent_0%,#000_28%)]">
         <Image
-          src="/images/dashboard/banner.webp"
+          src="/images/specializations/v11/webdev.jpg"
           alt=""
           fill
           priority

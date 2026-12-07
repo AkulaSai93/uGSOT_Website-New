@@ -15,8 +15,8 @@ import { Quote } from "lucide-react";
  *
  * Copy is the site's own: the students' words are from the home page's
  * testimonials, the wins from its "Early Wins from Our First Batch". The
- * wins sit on a Figma AI image of students in a bright, daylit AI lab
- * (SOT Website file), the students on the side the form leaves open.
+ * backgrounds are the home page's own photos of students at work and in
+ * class (no campus shots).
  */
 type Slide =
   | { kind: "headline"; bg: string; title: string; body: string }
@@ -37,13 +37,13 @@ type Slide =
 const SLIDES: Slide[] = [
   {
     kind: "headline",
-    bg: "/images/admission/hero-campus-v5.webp",
+    bg: "/images/pathways/startup.jpg",
     title: "Your AI-First B.Tech starts here.",
     body: "Apply in a minute with your mobile number, then take uGNET to secure your seat.",
   },
   {
     kind: "quote",
-    bg: "/images/festivals/holi.jpg",
+    bg: "/images/pathways/research.jpg",
     quote:
       "I was confused between BITS, VIT, SRM, Manipal and state exams. uGNET introduced me to a more modern, AI-focused B.Tech and gave me clarity on what to choose.",
     name: "Sanskriti Singh",
@@ -51,7 +51,7 @@ const SLIDES: Slide[] = [
   },
   {
     kind: "stats",
-    bg: "/images/apply/ai-lab-day.webp",
+    bg: "/images/specializations/v11/cybersecurity.jpg",
     title: "Early wins from our first batch.",
     stats: [
       { value: "2", label: "ICPC regional qualifications" },
@@ -61,7 +61,7 @@ const SLIDES: Slide[] = [
   },
   {
     kind: "quote",
-    bg: "/images/festivals/garba.jpg",
+    bg: "/images/pathways/career.jpg",
     quote:
       "I chose uGSOT for its future-ready curriculum, coding from Day 1, and its strong support for paid internships and placements.",
     name: "Ishan Kumar",

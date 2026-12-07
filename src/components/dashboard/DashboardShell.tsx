@@ -55,11 +55,11 @@ export function useApp(): Application {
 function ProgressRing({
   done,
   size = 64,
-  onDark = false,
+  onRed = false,
 }: {
   done: number;
   size?: number;
-  onDark?: boolean;
+  onRed?: boolean;
 }) {
   // a fine ring: thinner still on the small one in the phone strip
   const stroke = size <= 48 ? 3 : 4;
@@ -76,7 +76,7 @@ function ProgressRing({
           fill="none"
           stroke="currentColor"
           strokeWidth={stroke}
-          className={onDark ? "text-white/15" : "text-black/[0.07]"}
+          className={onRed ? "text-white/25" : "text-black/[0.07]"}
         />
         <circle
           cx={size / 2}
@@ -88,11 +88,11 @@ function ProgressRing({
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - share)}
-          className="text-accent transition-[stroke-dashoffset] duration-700"
+          className={`${onRed ? "text-white" : "text-accent"} transition-[stroke-dashoffset] duration-700`}
         />
       </svg>
       <span
-        className={`absolute inset-0 grid place-items-center font-semibold ${size <= 48 ? "text-[11px]" : "text-[13px]"} ${onDark ? "text-white" : "text-ink"}`}
+        className={`absolute inset-0 grid place-items-center font-semibold ${size <= 48 ? "text-[11px]" : "text-[13px]"} ${onRed ? "text-white" : "text-ink"}`}
       >
         {Math.round(share * 100)}%
       </span>
@@ -108,7 +108,7 @@ function StepIcon({ state, index }: { state: StepState; index: number }) {
         state === "done"
           ? "border-[#16a34a] bg-[#16a34a] text-white"
           : state === "current"
-            ? "border-accent bg-accent-soft text-accent"
+            ? "border-accent bg-surface text-accent"
             : "border-white/[0.1] bg-white/[0.04] text-muted"
       }`}
     >
@@ -207,23 +207,19 @@ function StepsPanel({
   const path = usePathname();
   return (
     <>
-      {/* the progress, on the site's dark ground with a red glow */}
-      <div className="relative overflow-hidden rounded-[6px] bg-surface p-5 text-white ring-1 ring-white/10">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-12 -top-16 size-44 rounded-full bg-accent/45 blur-3xl"
-        />
+      {/* the progress, on the brand red (the ring turns white on it) */}
+      <div className="relative overflow-hidden rounded-[6px] bg-accent p-5 text-white">
         <div className="relative flex items-center gap-4">
-          <ProgressRing done={done} onDark />
+          <ProgressRing done={done} onRed />
           <div>
             <p className="text-[15px] font-semibold">Application progress</p>
-            <p className="mt-0.5 text-[13px] text-white/65">
+            <p className="mt-0.5 text-[13px] text-white/80">
               {done} of {STEPS.length} steps completed
             </p>
           </div>
         </div>
-        <p className="relative mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[12.5px] text-white/60">
-          Application ID
+        <p className="relative mt-4 flex items-center justify-between border-t border-white/25 pt-3 text-[12.5px] text-white/80">
+          ID
           <span className="font-semibold tracking-[0.04em] text-white">
             {applicationId(app.profile.phone)}
           </span>
@@ -370,7 +366,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-[1240px] gap-6 px-4 pb-24 pt-6 lg:pb-16 sm:px-6 lg:grid-cols-[288px_minmax(0,1fr)] lg:gap-8 lg:pt-8">
           {/* desktop: the rail */}
           <aside className="hidden lg:block">
-            <div className="sticky top-[calc(var(--nav-h)+8px)] grid gap-3">
+            {/* sticks where it starts: under the dashboard's own 64px header (h-16) and the grid's top padding (pt-8), level with the banner */}
+            <div className="sticky top-24 grid gap-3">
               <StepsPanel app={app} states={states} done={done} />
             </div>
           </aside>

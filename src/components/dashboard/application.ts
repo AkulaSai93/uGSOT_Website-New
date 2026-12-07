@@ -164,9 +164,11 @@ export function resetApplication(phone: string) {
   store.set(saved);
 }
 
-/** the reference the admissions team quotes back, from the mobile number */
+/** the reference the admissions team quotes back, as "PROV26" and seven
+ *  digits from the mobile number (e.g. PROV260500293), until the admissions
+ *  back end issues them */
 export const applicationId = (phone: string) =>
-  `UG27-${phone.slice(-6).split("").reverse().join("")}`;
+  `PROV26${phone.slice(-7).split("").reverse().join("").padStart(7, "0")}`;
 
 /** "Asha Verma" → "Asha" */
 export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? "";

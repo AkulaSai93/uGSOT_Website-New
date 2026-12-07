@@ -61,7 +61,7 @@ function invoiceHtml(app: Application): string {
   <div><h2>Billed to</h2>
     <div><strong>${esc(d.name)}</strong><br />${esc(d.email)}<br />+91 ${esc(d.phone)}<br />${esc([d.city, d.state].filter(Boolean).join(", "))}</div></div>
   <div><h2>Application</h2>
-    <div>Application ID <strong>${esc(applicationId(d.phone))}</strong><br />uGNET 2027 application fee<br />Paid by ${esc(p.method)}</div></div>
+    <div>ID <strong>${esc(applicationId(d.phone))}</strong><br />uGNET 2027 application fee<br />Paid by ${esc(p.method)}</div></div>
 </div>
 <table>
   ${line("uGNET application fee", money(fee.base))}

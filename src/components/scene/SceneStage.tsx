@@ -64,7 +64,7 @@ function ringLayout(w: number, h: number, content: Box | null) {
 }
 
 /** how fast the particles move, against real time */
-const SPEED = 0.4;
+const SPEED = 0.2;
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const damp = THREE.MathUtils.damp;

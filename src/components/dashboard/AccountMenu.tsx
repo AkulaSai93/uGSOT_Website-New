@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import {
-  ChevronDown,
-  LayoutDashboard,
-  LogOut,
-  RotateCcw,
-  UserRound,
-} from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, UserRound } from "lucide-react";
 import { signOut } from "@/components/apply/applicant";
 import {
   applicationId,
@@ -21,12 +14,11 @@ import {
 /**
  * The signed-in applicant's menu: their name, application ID and email
  * (or mobile number until an email is added), then Dashboard and Log out.
- * In the dashboard it offers Reset application instead of Dashboard (after a confirm),
- * which clears every step and starts again from step 1. Log out clears
- * the saved application too, while it lives only in this browser.
+ * In the dashboard it leaves out Dashboard. Log out clears the saved
+ * application too, while it lives only in this browser.
  * One menu for the whole site: on the website it opens from the navbar's
  * user icon (with Dashboard), in the dashboard from the name in the header
- * (Reset application and Log out only). A white card in the site's style;
+ * (Log out only). A white card in the site's style;
  * Escape or a click outside closes it.
  *
  * `trigger`: "icon" is the navbar's square user button (`onDark` for the
@@ -44,7 +36,6 @@ export function AccountMenu({
   className?: string;
 }) {
   const app = useApplication();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
@@ -138,28 +129,6 @@ export function AccountMenu({
                 <LayoutDashboard size={17} aria-hidden />
                 Dashboard
               </Link>
-            )}
-            {inDashboard && (
-              <button
-                role="menuitem"
-                type="button"
-                onClick={() => {
-                  if (
-                    !window.confirm(
-                      "Reset your application? Everything you have filled in will be cleared and you will start again from step 1.",
-                    )
-                  )
-                    return;
-                  setOpen(false);
-                  resetApplication(phone);
-                  router.push("/dashboard");
-                  window.scrollTo({ top: 0 });
-                }}
-                className={`${item} text-ink hover:bg-white/[0.04]`}
-              >
-                <RotateCcw size={17} aria-hidden />
-                Reset application
-              </button>
             )}
             <button
               role="menuitem"

@@ -9,8 +9,8 @@
  * up.
  */
 
-export const BASE_FEE = 847.46;
-export const GST_RATE = 0.18;
+const BASE_FEE = 847.46;
+const GST_RATE = 0.18;
 
 type Coupon = { label: string; off: (base: number) => number };
 

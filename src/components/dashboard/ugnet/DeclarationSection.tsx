@@ -10,7 +10,7 @@ import { Checkbox, SectionCard } from "../fields";
  * tick before submitting (wording from the form's Figma).
  */
 
-export const DECLARATION =
+const DECLARATION =
   "I confirm that all the information provided is true and accurate, and I understand that any discrepancies may impact my admission eligibility or scholarship. I validate the accuracy of the provided information and acknowledge that any inaccuracies could result in complete disqualification from the admission process.";
 
 export function DeclarationSection({

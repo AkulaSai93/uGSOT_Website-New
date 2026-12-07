@@ -14,7 +14,7 @@ const esc = (v: string) =>
   v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** the invoice as a full HTML page */
-export function invoiceHtml(app: Application): string {
+function invoiceHtml(app: Application): string {
   const p = app.payment;
   if (!p) return "";
   const fee = feeSummary(p.coupon);

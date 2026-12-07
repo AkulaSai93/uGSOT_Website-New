@@ -2,8 +2,8 @@
  * Every FAQ on sot.upgrad.com/allFAQs (read 16 Nov 2026), in its own tab
  * order and wording; the one-line topic descriptions are ours.
  */
-export type Faq = { q: string; a: string };
-export type Topic = { id: string; title: string; sub: string; faqs: Faq[] };
+type Faq = { q: string; a: string };
+type Topic = { id: string; title: string; sub: string; faqs: Faq[] };
 
 export const TOPICS: Topic[] = [
   {

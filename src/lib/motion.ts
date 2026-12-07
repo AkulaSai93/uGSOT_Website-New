@@ -23,7 +23,7 @@ export const EASE = "expo.out";
  *
  * Returns the tween (added to `tl` at `at` when given).
  */
-export function revealHeadline(
+function revealHeadline(
   el: HTMLElement,
   { tl, at = 0, duration = 1.4 }: { tl?: gsap.core.Timeline; at?: number; duration?: number } = {},
 ) {

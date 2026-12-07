@@ -6,7 +6,7 @@ import { lenis } from "@/components/motion/SmoothScroll";
 import { PROSE } from "@/components/site/prose";
 import content from "./content.json";
 
-export type LegalKey =
+type LegalKey =
   "privacy-policy" | "terms-and-conditions" | "admission-policy";
 
 type Doc = {

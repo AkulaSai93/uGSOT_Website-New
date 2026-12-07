@@ -10,7 +10,7 @@
 
 type V3 = [number, number, number];
 
-export function mulberry32(seed: number) {
+function mulberry32(seed: number) {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;

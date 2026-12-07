@@ -28,7 +28,6 @@ import { PHONE, SOT_URL } from "@/components/site/contact";
 
 gsap.registerPlugin(useGSAP);
 
-
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Campuses", href: "/#campuses" },
@@ -46,7 +45,8 @@ type MenuLink = { label: string; href: string };
 /**
  * Everything the Menu lists, arranged by the client: on the left the
  * pages as a list (icon, name, a short line): Home, Admission, uGNET, IAIB,
- * and AI Playground; beside them the campuses as picture cards, Catalyst as a red
+ * and AI Playground (listed, but with no page behind it for now: it shows
+ * "Coming soon" and does not navigate); beside them the campuses as picture cards, Catalyst as a red
  * card under them and the resources (Get in Touch, FAQs, Blogs) as icon
  * chips; help and support as small links at the foot.
  */
@@ -70,12 +70,8 @@ const PAGES = [
     href: `${SOT_URL}/events/iaib`,
     Icon: Sparkles,
   },
-  {
-    label: "AI Playground",
-    line: "Try our AI agents",
-    href: "/playground/resumecraft",
-    Icon: Bot,
-  },
+  // no page yet: listed, not linked
+  { label: "AI Playground", line: "Try our AI agents", href: null, Icon: Bot },
 ];
 
 /** the campuses, as picture cards */
@@ -233,7 +229,10 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
   useEffect(() => {
     const check = () => {
       const h = window.innerHeight;
-      setHeroTop(!!document.querySelector("#hero, #campus-hero") && window.scrollY < h * 0.3);
+      setHeroTop(
+        !!document.querySelector("#hero, #campus-hero") &&
+          window.scrollY < h * 0.3,
+      );
     };
     check();
     window.addEventListener("scroll", check, { passive: true });
@@ -488,13 +487,9 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
           >
             {/* the pages: an icon, the name and a short line each */}
             <ul className="grid content-start gap-1.5 self-start">
-              {PAGES.map(({ label, line, href, Icon }) => (
-                <li key={label} className="menu-link">
-                  <Link
-                    href={href}
-                    onClick={close}
-                    className="group flex items-center gap-3.5 rounded-[6px] px-2.5 py-2.5 transition-colors duration-300 hover:bg-sunken"
-                  >
+              {PAGES.map(({ label, line, href, Icon }) => {
+                const body = (
+                  <>
                     <span className="grid size-10 shrink-0 place-items-center rounded-[6px] border border-white/[0.1] bg-white/[0.04] text-ink transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                       <Icon size={17} aria-hidden />
                     </span>
@@ -506,13 +501,37 @@ export function Navbar({ links = true }: { links?: boolean } = {}) {
                         {line}
                       </span>
                     </span>
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-4 shrink-0 text-ink/25 transition-all duration-300 group-hover:rotate-45 group-hover:text-accent"
-                    />
-                  </Link>
-                </li>
-              ))}
+                  </>
+                );
+                return (
+                  <li key={label} className="menu-link">
+                    {href ? (
+                      <Link
+                        href={href}
+                        onClick={close}
+                        className="group flex items-center gap-3.5 rounded-[6px] px-2.5 py-2.5 transition-colors duration-300 hover:bg-sunken"
+                      >
+                        {body}
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-4 shrink-0 text-ink/25 transition-all duration-300 group-hover:rotate-45 group-hover:text-accent"
+                        />
+                      </Link>
+                    ) : (
+                      // listed, but no page behind it yet
+                      <div
+                        aria-disabled="true"
+                        className="flex cursor-default items-center gap-3.5 rounded-[6px] px-2.5 py-2.5"
+                      >
+                        {body}
+                        <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
+                          Coming soon
+                        </span>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
             {/* beside the pages: the campuses, the featured event and the
